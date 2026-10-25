@@ -1,0 +1,14 @@
+# Pf8 source data — public, large, fetched by src/download_pf8.py
+Pf8_samples.txt
+Pf8_*.tsv
+*.zarr
+*.zip
+*.npy
+*.vcf.gz
+*.vcf.gz.tbi
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
