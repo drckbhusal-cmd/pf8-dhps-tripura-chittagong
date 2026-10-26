@@ -1,0 +1,29 @@
+pop_a,pop_b,n_pairs,mean,min,n_lt_3e4,n_lt_5e4
+IN:Odisha,IN:Odisha,4278,0.001036,5.2e-05,1,2
+IN:Odisha,IN:West Bengal,8835,0.001047,0.000698,0,0
+IN:Odisha,IN:Tripura,5766,0.001077,0.000902,0,0
+IN:Odisha,Bangladesh,122295,0.001086,0.000867,0,0
+IN:Odisha,Myanmar,93093,0.001098,0.000884,0,0
+IN:Odisha,Thailand,92442,0.001107,0.000909,0,0
+IN:Odisha,Cambodia,162564,0.001105,0.000822,0,0
+IN:West Bengal,IN:West Bengal,4465,0.001049,1.1e-05,26,36
+IN:West Bengal,IN:Tripura,5890,0.001086,0.000939,0,0
+IN:West Bengal,Bangladesh,124925,0.0011,0.000912,0,0
+IN:West Bengal,Myanmar,95095,0.001107,0.000913,0,0
+IN:West Bengal,Thailand,94430,0.001116,0.000943,0,0
+IN:West Bengal,Cambodia,166060,0.001113,0.000862,0,0
+IN:Tripura,IN:Tripura,1891,0.001056,3.7e-05,5,6
+IN:Tripura,Bangladesh,81530,0.001079,0.000848,0,0
+IN:Tripura,Myanmar,62062,0.001071,0.000868,0,0
+IN:Tripura,Thailand,61628,0.001077,0.0009,0,0
+IN:Tripura,Cambodia,108376,0.001075,0.000847,0,0
+Bangladesh,Bangladesh,863955,0.001141,1e-06,437,571
+Bangladesh,Myanmar,1316315,0.001123,0.000836,0,0
+Bangladesh,Thailand,1307110,0.001137,0.000858,0,0
+Bangladesh,Cambodia,2298620,0.001111,0.000758,0,0
+Myanmar,Myanmar,500500,0.000961,2e-06,8759,10645
+Myanmar,Thailand,994994,0.000976,5e-06,18,41
+Myanmar,Cambodia,1749748,0.000967,0.000654,0,0
+Thailand,Thailand,493521,0.000944,2e-06,1254,2507
+Thailand,Cambodia,1737512,0.000924,3e-06,4939,35119
+Cambodia,Cambodia,1526878,0.000768,2e-06,56661,225658
