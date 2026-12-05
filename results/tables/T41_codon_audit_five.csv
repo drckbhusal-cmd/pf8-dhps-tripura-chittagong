@@ -1,0 +1,6 @@
+codon,position,inferred,in_callset,nearest_variant,distance_bp,nearest_alt_freq,nearest_passes_filter,variants_within_10bp,any_within_10bp_passes
+S436A,549682,True,False,549707,25,0.0,False,0,False
+A437G,549685,False,False,549707,22,0.0,False,0,False
+K540E,549993,False,False,549989,4,0.0,False,1,False
+A581G,550117,False,False,550088,29,0.0,False,0,False
+A613S,550212,False,False,550161,51,0.0,False,0,False

@@ -1,0 +1,4 @@
+group_a,group_b,odds_ratio,p_value,passes_bonferroni
+IN:Odisha,IN:Tripura,0.0021208907741251328,6.633013668971211e-27,True
+IN:West Bengal,IN:Tripura,0.00275178866263071,3.332520554987627e-25,True
+IN:Tripura,Bangladesh,6.484167517875383,0.03533254845722514,False

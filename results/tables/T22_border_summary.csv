@@ -1,0 +1,5 @@
+comparison,pairs,exact_zeros,n_lt_3e-4,n_lt_1e-2,per_1000_at_3e-4
+India-Bangladesh,328750,0,0,328750,0.0
+Bangladesh-Myanmar,1316315,0,0,1316315,0.0
+Myanmar-Thailand (control),994994,0,18,994994,0.0181
+Thailand-Cambodia (positive control),1737512,0,4939,1737512,2.8426

@@ -1,0 +1,5 @@
+codon,position,snp_pos,offset,ref,alt,alt_freq,passes_filter,r_with_call
+A437G,549685,,,,,,,
+K540E,549993,549989.0,-4.0,G,A,0.0,False,
+A581G,550117,,,,,,,
+A613S,550212,,,,,,,

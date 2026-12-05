@@ -1,0 +1,5 @@
+codon,best_abs_r,pos,alt_freq,call_rate,in_common_set
+dhps_437[G],0.448,524541,0.9074,0.9179,True
+dhps_540[K],0.4253,524541,0.9074,0.9179,True
+dhps_581[A],0.7931,562548,0.4977,0.9433,True
+dhps_613[A],0.1205,580874,0.0002,0.9908,False

@@ -1,0 +1,10 @@
+population,n,monoclonal_Fws_gt_0.95,Artemisinin_resistant,Artemisinin_determined,Artemisinin_pct,Chloroquine_resistant,Chloroquine_determined,Chloroquine_pct,Pyrimethamine_resistant,Pyrimethamine_determined,Pyrimethamine_pct,Sulfadoxine_resistant,Sulfadoxine_determined,Sulfadoxine_pct,Mefloquine_resistant,Mefloquine_determined,Mefloquine_pct,Piperaquine_resistant,Piperaquine_determined,Piperaquine_pct
+Odisha,93,52,0,68,0.0,15,88,17.0,41,78,52.6,5,89,5.6,0,39,0.0,0,38,0.0
+West Bengal,95,54,0,76,0.0,43,90,47.8,60,84,71.4,11,90,12.2,0,54,0.0,0,43,0.0
+Tripura,62,36,0,48,0.0,48,55,87.3,61,61,100.0,59,60,98.3,0,29,0.0,0,36,0.0
+India (all),250,142,0,192,0.0,106,233,45.5,162,223,72.6,75,239,31.4,0,122,0.0,0,117,0.0
+Bangladesh,1315,865,0,1287,0.0,1200,1275,94.1,1303,1308,99.6,1097,1236,88.8,0,1212,0.0,0,1212,0.0
+Myanmar,1001,910,417,928,44.9,985,995,99.0,995,997,99.8,993,997,99.6,66,882,7.5,0,911,0.0
+Thailand,994,751,327,951,34.4,988,989,99.9,994,994,100.0,993,994,99.9,461,937,49.2,64,965,6.6
+Cambodia,1748,1395,1012,1478,68.5,1724,1736,99.3,1719,1719,100.0,1612,1688,95.5,136,1421,9.6,633,1375,46.0
+Laos,1723,1456,453,1598,28.3,1559,1689,92.3,1661,1701,97.6,852,1675,50.9,17,1517,1.1,210,1505,14.0
