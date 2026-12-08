@@ -1,10 +1,11 @@
 # Localized sharing of *dhps* resistance-associated genetic backgrounds in *Plasmodium falciparum* from Tripura and Chittagong
 
 Analysis of MalariaGEN Pf8 (2025 release) testing whether parasites carrying the
-same *dhps* sulfadoxine-resistance haplotype on either side of the
-India–Bangladesh border share more of the genome immediately around *dhps* than
-non-carriers from the same populations do, and whether any such excess is
-specific to *dhps* rather than a property of the populations.
+same *dhps* sulfadoxine-resistance haplotype in Tripura and in Chittagong
+Division, Bangladesh are more similar to one another immediately around *dhps*
+than they are to parasites from Myanmar, relative to the same contrast among
+non-carriers from those populations, and whether any such excess is specific to
+*dhps* rather than a property of the populations.
 
 The statistic is **identity by state, not identity by descent**. No claim of
 common descent, parasite movement or cross-border transmission is made or
@@ -23,14 +24,24 @@ Cloud bucket that returns `403 Forbidden` for ordinary Google accounts. The same
 files are published on Sanger's HTTPS mirror, which is what the download script
 uses.
 
-Cohort: **7,031** QC-pass genomes from India (250), Bangladesh (1,315),
-Myanmar (1,001), Thailand (994), Cambodia (1,748) and Laos (1,723). The
-locus-focused analyses use the five-country subset of **5,308** samples.
+Cohorts are nested:
+
+| Cohort | n | Used for |
+| --- | --- | --- |
+| Pf8 quality-pass, six countries | 7,031 | sample selection |
+| Five-country subset | 5,308 | marker filtering, genome-wide relatedness |
+| Confirmed five-codon *dhps* haplotype, 90% window call rate | 1,732 | all locus-level analyses |
+
+The 1,732 are 30 from Tripura, 859 from Chittagong Division and 843 from
+Myanmar. Every quality-passing Bangladesh sample carries an `Admin level 1`
+value of Chittagong; the metadata give no finer collection-site resolution, so
+Chittagong Division is not equated with the Chittagong Hill Tracts.
 
 ## Reproducing
 
 ```
 pip install -r requirements.txt
+apt-get install -y bcftools
 python src/download_pf8.py
 ```
 
@@ -61,40 +72,39 @@ That is several hours, not minutes, and a Colab session will probably disconnect
 partway. Run it in stages and let each notebook write its cache to Drive as it
 goes. The four metadata files are small and are always downloaded.
 
-Outputs are written to `results/tables/`. Every number in the manuscript traces
-to a file there.
+Outputs are written to `results/tables/`. Every value reported in the manuscript
+traces to a file there; `docs/verification.md` maps each one to its table.
 
 ## What each notebook produces
 
 | Notebook | Writes | Status |
 | --- | --- | --- |
 | `01_cohort_and_markers` | T1, T2_fisher_dhps_AKAA, S_* tables | Current |
-| `02_relatedness_and_haplotypes` | T2_near_identical_pairs, T3, T4, T5, S_dhps_backgrounds, D_samples | Current for the genome-wide result; T5 superseded by T34 |
+| `02_relatedness_and_haplotypes` | T3–T5, S_dhps_backgrounds, D_samples | Superseded; genome-wide result superseded by 08 |
 | `03_hmmibd` | T8, T9 | **Failed method application** — see Known defects |
 | `04_control_windows` | T13, T14 | Superseded by 09 and 11 |
-| `05_figures` | Figures | Current |
+| `05_figures` | Figures | Superseded by `src/make_figures.py` |
 | `06_masking_test` | T16, T17 | **Superseded; prints a wrong verdict** — see Known defects |
 | `07_locate_dhps_and_remask` | T18, T19, T20 | Superseded by 09 |
-| `08_zero_distance_fix` | T21, T22 | Current for the zero-distance filter |
-| `09_definitive_rerun` | T23–T28 | Superseded by 11 for headline values |
+| `08_zero_distance_fix` | T21, T22 | Current for the genome-wide pair counts |
+| `09_definitive_rerun` | T23–T28 | Current for the cohort and sample-flow counts; headline values superseded by 11 |
 | `10_influence_and_calibration` | T29–T33 | Current for the four-codon definition; *crt* section defective |
-| `11_final_both_definitions` | T34–T40 | **Current — the manuscript values** |
+| `11_final_both_definitions` | T34–T43 | **Current — the manuscript values** |
 
-Two further tables were produced during the November 2026 reproduction run and
-are recorded in `runs/`:
-
-| Table | What it is |
-| --- | --- |
-| `T2b_mixedness_sensitivity.csv` | Near-identical pair counts recomputed on monoclonal samples only (Fws > 0.95), after the populations were found to differ in mixedness |
-| `T8b_hmmibd_frequency_filtered.csv` | hmmIBD rerun with the frequency filter used elsewhere in the project, leaving 25 common variants at *dhps* |
+Figures are built by `src/make_figures.py`, which reads the committed CSVs. It
+contains no hardcoded analysis values, so a figure cannot drift from the table
+behind it.
 
 Table numbers are not contiguous. Some were retired during the analysis and the
-numbering was not compacted, so that references in the analysis log and the
-appraisal dossier continue to resolve.
+numbering was not compacted, so that references in the analysis log continue to
+resolve.
 
-**Name collision.** There are two files called `T2`. `T2_fisher_dhps_AKAA.csv`
-comes from notebook 01; `T2_near_identical_pairs.csv` comes from notebook 02.
-They are unrelated. The names are kept because the dossier and the log cite them.
+Tables from earlier phases, whose numbering was later reassigned, are kept in
+`results/tables/superseded/` rather than deleted. Two files are called `T2`:
+`T2_fisher_dhps_AKAA.csv` in `results/tables/`, from notebook 01, and
+`T2_near_identical_pairs.csv` in `superseded/`, from notebook 02. They are
+unrelated, and the separation is the reason the current directory is
+unambiguous.
 
 ## Known defects, preserved
 
@@ -142,16 +152,29 @@ distributions. Execution records with outputs are in `runs/`.
 ## Repository layout
 
 ```
-src/                 download script
-notebooks/           one notebook per analysis phase
-runs/                dated execution records, with outputs
-results/tables/      CSV output, committed
+src/                          download script and figure builder
+notebooks/                    one notebook per analysis phase
+runs/                         dated execution records, with outputs
+results/tables/               CSV output for the reported analyses
+results/tables/superseded/    earlier phases, numbering since reassigned
+docs/                         verification map, analysis log export
 ```
 
 ## Status
 
-The analysis is complete and verified; no further computation is planned.
-Thirteen phases are recorded in the analysis log, including the phases that were
+The reported analyses are complete and verified. Work outstanding at the time of
+writing:
+
+- a monoclonal-restricted repeat of the primary *dhps* comparison, which was run
+  for the genome-wide analysis but not for the locus-level test;
+- a genotype-concordance sensitivity analysis alongside the counted-allele
+  Jaccard statistic;
+- regeneration of the monoclonal pair table, whose values are reported in the
+  manuscript but were not saved as a CSV;
+- reconciliation of the Chittagong GEAA carrier count, reported as 514 while the
+  usable-pair counts in T26 and T28 imply 515.
+
+Seventeen phases are recorded in the analysis log, including those that were
 withdrawn or corrected.
 
 ## Citation
