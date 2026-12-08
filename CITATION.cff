@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: >-
+  Localized sharing of dhps resistance-associated genetic backgrounds in
+  Plasmodium falciparum from Tripura and Chittagong: an analysis of
+  MalariaGEN Pf8
+message: >-
+  If you use this software or the analysis it implements, please cite both
+  this repository and the MalariaGEN Pf8 data resource.
+type: software
+authors:
+  - family-names: Bhusal
+    given-names: C. K.
+    name-prefix: Dr
+    affiliation: All India Institute of Medical Sciences, Gorakhpur, India
+    # orcid: 'https://orcid.org/0000-0000-0000-0000'
+repository-code: >-
+  https://github.com/drckbhusal-cmd/pf8-dhps-tripura-chittagong
+abstract: >-
+  Analysis code and result tables testing whether Plasmodium falciparum
+  parasites carrying the same dhps sulfadoxine-resistance haplotype in
+  Tripura and in Chittagong Division, Bangladesh are more similar to one
+  another in the 100 kb window around dhps than they are to parasites from
+  Myanmar, relative to the same contrast among non-carriers. The statistic
+  is identity by state, not identity by descent.
+keywords:
+  - Plasmodium falciparum
+  - malaria
+  - antimalarial drug resistance
+  - sulfadoxine
+  - dhps
+  - genomic epidemiology
+  - MalariaGEN
+  - India
+  - Bangladesh
+license: MIT
+# Fill both of these when the Zenodo archive is minted, then update the
+# manuscript's data-availability statement to match.
+# version: '1.0.0'
+# doi: '10.5281/zenodo.XXXXXXX'
+# date-released: '2026-12-DD'
+references:
+  - type: article
+    title: >-
+      Pf8: an open dataset of Plasmodium falciparum genome variation in
+      33,325 worldwide samples
+    authors:
+      - family-names: Abdel Hamid
+        given-names: M. M.
+      - name: 'MalariaGEN Plasmodium falciparum Community Project'
+    journal: Wellcome Open Research
+    year: 2025
+    volume: '10'
+    start: 325
