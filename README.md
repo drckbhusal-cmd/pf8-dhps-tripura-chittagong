@@ -1,4 +1,4 @@
-# Localized sharing of *dhps* resistance-associated genetic backgrounds in *Plasmodium falciparum* from Tripura and Chittagong
+# Carrier-associated genomic similarity at dhps in Plasmodium falciparum across the India–Bangladesh–Myanmar corridor
 
 Analysis of MalariaGEN Pf8 (2025 release) testing whether parasites carrying the
 same *dhps* sulfadoxine-resistance haplotype in Tripura and in Chittagong
@@ -20,9 +20,9 @@ Raw data files are **not** committed. Run `python src/download_pf8.py` to fetch
 the four metadata files; they are public and need no credentials.
 
 The `malariagen_data` package is deliberately not used. It reads from a Google
-Cloud bucket that returns `403 Forbidden` for ordinary Google accounts. The same
-files are published on Sanger's HTTPS mirror, which is what the download script
-uses.
+Cloud bucket that returned `403 Forbidden` for the account available to this
+study. The same files are published on Sanger's HTTPS mirror, which is what the
+download script uses.
 
 Cohorts are nested:
 
@@ -83,13 +83,23 @@ traces to a file there; `docs/verification.md` maps each one to its table.
 | `02_relatedness_and_haplotypes` | T3–T5, S_dhps_backgrounds, D_samples | Superseded; genome-wide result superseded by 08 |
 | `03_hmmibd` | T8, T9 | **Failed method application** — see Known defects |
 | `04_control_windows` | T13, T14 | Superseded by 09 and 11 |
-| `05_figures` | Figures | Superseded by `src/make_figures.py` |
+| `05_figures` | Figures; `T15_permutation_nulls.npz` | Superseded by `src/make_figures.py`; its figure values predate the final cohort, threshold and stratification |
 | `06_masking_test` | T16, T17 | **Superseded; prints a wrong verdict** — see Known defects |
 | `07_locate_dhps_and_remask` | T18, T19, T20 | Superseded by 09 |
 | `08_zero_distance_fix` | T21, T22 | Current for the genome-wide pair counts |
 | `09_definitive_rerun` | T23–T28 | Current for the cohort and sample-flow counts; headline values superseded by 11 |
 | `10_influence_and_calibration` | T29–T33 | Current for the four-codon definition; *crt* section defective |
-| `11_final_both_definitions` | T34–T43 | **Current — the manuscript values** |
+| `11_final_both_definitions` | T34–T40 | **Current — the manuscript values** |
+| `12_verification_rerun` | reproduction check over the notebook 09–11 outputs | Current — the basis of the Reproduction section below |
+| `13_geaa_exclusion_profile` | exclusion-ring profile around *dhps* | Current |
+| `14_codon_audit_and_stratified` | codon audit and the population-by-year stratified comparisons | Current |
+| `15_monoclonal_and_figures` | monoclonal pair table and figure inputs | Current |
+| `16_sample_independence` | leave-one-carrier-out and sample-independence checks | Current |
+
+Notebooks 12–16 carry the code for T37b, T41, T41b, T42 and T43, which are
+reported in the manuscript. They were written as separate Colab sessions during
+the final phase and were deposited here after the main sequence.
+`docs/verification.md` is authoritative for which table each notebook writes.
 
 Figures are built by `src/make_figures.py`, which reads the committed CSVs. It
 contains no hardcoded analysis values, so a figure cannot drift from the table
@@ -145,14 +155,15 @@ alignment instead. This is the only defect that has been corrected in place.
 ## Reproduction
 
 All analyses were re-executed from these notebooks on 18–19 November 2026 against
-the same Pf8 release. All eighteen result tables from notebooks 09, 10 and 11
-reproduced **byte-for-byte**, including the seeded permutation null
-distributions. Execution records with outputs are in `runs/`.
+the same Pf8 release, in `12_verification_rerun`. All eighteen result tables from
+notebooks 09, 10 and 11 reproduced **byte-for-byte**, including the seeded
+permutation null distributions. Execution records with outputs are in
+`runs/2026-11-18/`.
 
 ## Repository layout
 
 ```
-src/                          download script and figure builder
+src/                          download, figure, schematic and monoclonal-pair scripts
 notebooks/                    one notebook per analysis phase
 runs/                         dated execution records, with outputs
 results/tables/               CSV output for the reported analyses
@@ -162,17 +173,26 @@ docs/                         verification map, analysis log export
 
 ## Status
 
-The reported analyses are complete and verified. Work outstanding at the time of
-writing:
+The reported analyses are complete and verified. Two items remain outstanding,
+and both are stated as limitations in the manuscript:
 
 - a monoclonal-restricted repeat of the primary *dhps* comparison, which was run
   for the genome-wide analysis but not for the locus-level test;
 - a genotype-concordance sensitivity analysis alongside the counted-allele
-  Jaccard statistic;
-- regeneration of the monoclonal pair table, whose values are reported in the
-  manuscript but were not saved as a CSV;
-- reconciliation of the Chittagong GEAA carrier count, reported as 514 while the
-  usable-pair counts in T26 and T28 imply 515.
+  Jaccard statistic.
+
+### Resolved: the 514 / 515 Chittagong carrier count
+
+Earlier versions of this README listed an unreconciled discrepancy between the
+Chittagong GEAA carrier count of 514 and the usable-pair counts in T26 and T28,
+which imply 515. This is resolved, and neither number is wrong.
+
+Two samples meet the four-codon GEAA criterion but cannot be assigned a
+confirmed five-codon haplotype, and one of them is a Chittagong GEAA carrier
+with an unresolvable `dhps_436` call. The four-codon cohort of 1,734 therefore
+contains 515 Chittagong carriers, while the 1,732-sample five-codon population
+used for every locus-level analysis contains 514. The manuscript states this:
+two further samples met the four-codon criterion alone and were not used.
 
 Seventeen phases are recorded in the analysis log, including those that were
 withdrawn or corrected.
@@ -193,3 +213,4 @@ Dr C. K. Bhusal, All India Institute of Medical Sciences, Gorakhpur
 ## Licence
 
 MIT
+
