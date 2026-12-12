@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 title: >-
-  Localized sharing of dhps resistance-associated genetic backgrounds in
-  Plasmodium falciparum from Tripura and Chittagong: an analysis of
-  MalariaGEN Pf8
+  Carrier-associated genomic similarity at dhps in Plasmodium
+  falciparum across the India–Bangladesh–Myanmar corridor: an
+  analysis of MalariaGEN Pf8
 message: >-
   If you use this software or the analysis it implements, please cite both
   this repository and the MalariaGEN Pf8 data resource.
@@ -32,8 +32,9 @@ keywords:
   - MalariaGEN
   - India
   - Bangladesh
+  - Myanmar
 license: MIT
-# Fill both of these when the Zenodo archive is minted, then update the
+# Fill all three when the Zenodo archive is minted, then update the
 # manuscript's data-availability statement to match.
 # version: '1.0.0'
 # doi: '10.5281/zenodo.XXXXXXX'
@@ -46,7 +47,16 @@ references:
     authors:
       - family-names: Abdel Hamid
         given-names: M. M.
-      - name: 'MalariaGEN Plasmodium falciparum Community Project'
+      - family-names: Abdelraheem
+        given-names: M. H.
+      - family-names: Acheampong
+        given-names: D. O.
+      - family-names: Adam
+        given-names: I.
+      - family-names: Aide
+        given-names: P.
+      - family-names: Ajibaye
+        given-names: O.
     journal: Wellcome Open Research
     year: 2025
     volume: '10'
