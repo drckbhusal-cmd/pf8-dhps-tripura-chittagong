@@ -95,11 +95,14 @@ traces to a file there; `docs/verification.md` maps each one to its table.
 | `14_codon_audit_and_stratified` | codon audit and the population-by-year stratified comparisons | Current |
 | `15_monoclonal_and_figures` | monoclonal pair table and figure inputs | Current |
 | `16_sample_independence` | leave-one-carrier-out and sample-independence checks | Current |
+| `17_orientation_and_sensitivity` | T44–T46; orientation decomposition, LD pruning, leave-one-out, exclusion rings, *crt* control, null calibration | **Current — the corrected reference analysis** |
 
 Notebooks 12–16 carry the code for T37b, T41, T41b, T42 and T43, which are
 reported in the manuscript. They were written as separate Colab sessions during
 the final phase and were deposited here after the main sequence.
 `docs/verification.md` is authoritative for which table each notebook writes.
+
+Notebook 17 contains the December 2026 reanalysis under the corrected allele orientation, including the specification sensitivity analyses reported in the manuscript. Its outputs are preserved in the committed notebook rather than written to separate files, so the pruning, leave-one-out and exclusion-ring results are read from the notebook itself. The dead ends are left in place: the sequence by which the orientation discrepancy was found is part of the record.
 
 Figures are built by `src/make_figures.py`, which reads the committed CSVs. It
 contains no hardcoded analysis values, so a figure cannot drift from the table
@@ -118,21 +121,72 @@ unambiguous.
 
 ## Known defects, preserved
 
-These are left in place rather than corrected, because the record of the error
-is part of the evidence. All are documented in the analysis log.
+Defects in superseded notebooks are left in place rather than corrected, because the
+record of the error is part of the evidence. Two defects affected the values reported in
+the manuscript and have been corrected: the allele orientation, and the marker
+redundancy noted below. For those, both the original and the corrected results are
+reported rather than the original being replaced silently. All are documented in the
+analysis log.
 
 **`03_hmmibd` filters sites on a count, not a frequency.** The condition
 `np.minimum((g == 1).sum(), (g == 0).sum()) >= 1` admits a site at which a single
 sample of 2,378 carries the alternate allele. The 329 sites it retained at *dhps*
 are therefore mostly near-monomorphic and carry no information about relatedness.
 This, and not any property of the parasites, is why hmmIBD found about a dozen
-informative sites per pair and discarded 69% of pairs. With the correct frequency
-filter the window holds 25 common variants — too few for an HMM to segment into
-IBD tracts. hmmIBD's own `discordance` field is computed over its own
-informative-marker subset and is not comparable to raw pairwise discordance,
-which is 0.021 over co-called sites. **The z = 1.67 in T8 must not be reported as
-a weak negative finding**, because hmmIBD's pair filtering is not random with
-respect to call rate or population.
+informative sites per pair and discarded most of them. Two retention figures were
+recorded for this run and are inconsistent: 69% of pairs discarded in the analysis log,
+against 6,903 of 81,530 retained (91.5% discarded) in earlier manuscript drafts. They
+could not be reconciled from the preserved outputs, and neither is reported. With the
+correct frequency
+filter the window holds 25 common variants. hmmIBD's own `discordance` field is
+computed over its own informative-marker subset and is not comparable to raw pairwise
+discordance, which is 0.021 over co-called sites. **The z = 1.67 in T8 must not be
+reported as a weak negative finding**, because hmmIBD's pair filtering is not random
+with respect to call rate or population.
+
+Whichever is correct, that figure belongs to this run and not to the final window:
+81,530 is 62 × 1,315, the quality-passing
+Tripura and Chittagong counts, whereas the analytical cohort gives 30 × 859 = 25,770
+pairs. Across the 25 retained markers, Tripura–Chittagong pairs share a median of 9
+informative sites (interquartile range 7 to 10), with 95.5% sharing at least five, so
+pair retention is not the obstacle. The defensible statement is that the available
+information did not support reliable IBD-tract estimation in this application; 25
+markers is not a general lower limit for hmmIBD.
+
+**The implemented allele orientation did not match the Methods.** This is the most
+consequential defect found, and unlike the others it affected the values reported in
+the manuscript rather than a superseded notebook. The Methods state that the counted
+allele was the minor allele "with orientation determined once in this 5,308-sample
+marker-filtering cohort and held fixed thereafter". The code instead determined
+orientation within the 1,732-sample analytical cohort. Two of the 25 *dhps* markers
+differ between the two rules: 524357 (allele frequency 0.5279 in the 5,308 cohort,
+0.4371 in the 1,732) and 536891 (0.5212 and 0.3918). Both sit within three percentage
+points of 0.5 in the reference cohort, so their minor-allele designation is decided by
+a small margin. A third marker, 562548, is at 0.4977 and does not flip but would under
+trivial perturbation.
+
+The consequence is large. Under the four-codon GEAA definition the carrier excess is
++0.0682 (z = 4.47, p = 0.0005) with orientation from the 1,732 cohort and +0.0224
+(z = 1.47, p = 0.076) with orientation from the 5,308 cohort. The five-codon AGEAA
+definition is far less affected: +0.1269 (z = 7.76) against +0.0868 (z = 5.27). Genotype
+concordance, which counts agreement at both allelic states and is therefore invariant to
+orientation, is unchanged at +0.0393 (z = 4.84) and +0.0638 (z = 7.31).
+
+Resolution: the 5,308-sample orientation is adopted as the corrected reference analysis
+throughout, because it is what the Methods describe, it is fixed before the analytical
+cohort is defined, and it does not need recomputing when the cohort changes for a
+sensitivity analysis. The 1,732-sample orientation is reported in full alongside it. The
+per-marker audit is in `results/tables/T44_orientation_audit.csv`.
+
+**Two *dhps* markers carry identical genotypes.** 591335 and 591344 are 9 bp apart and
+have the same call in all 1,728 samples called at both, with identical missingness and no
+discordant call. They are distinct genomic positions but provide no independent
+information here, and retaining both doubles the weight given to that allele pattern.
+Both are retained in the reference analysis, because removing one after its effect is
+known would be an outcome-dependent change to the specification; the 24-marker result is
+reported as a sensitivity analysis. The three markers carrying most of the signal, at
+563, 823 and 3,952 bp from the coding sequence, are correlated with one another at
+r = 0.81 to 0.85. Pairwise correlations are in `results/tables/T45_marker_correlation.csv`.
 
 **`06_masking_test` anchors on the wrong position.** It uses 562548, about 12 kb
 from *dhps*, and prints a confident verdict that is wrong. Corrected in
@@ -173,13 +227,17 @@ docs/                         verification map, analysis log export
 
 ## Status
 
-The reported analyses are complete and verified. Two items remain outstanding,
-and both are stated as limitations in the manuscript:
+The reported analyses have been re-executed under the corrected allele orientation, and
+the manuscript is being revised accordingly. Work completed during that reanalysis:
 
-- a monoclonal-restricted repeat of the primary *dhps* comparison, which was run
-  for the genome-wide analysis but not for the locus-level test;
-- a genotype-concordance sensitivity analysis alongside the counted-allele
-  Jaccard statistic.
+- the monoclonal-restricted repeat of the primary *dhps* comparison (Fᵥₛ > 0.95;
+  1,679 of 1,732 samples), which changes no conclusion under either orientation;
+- a conventional genotype-concordance analysis alongside the counted-allele Jaccard
+  statistic, which is invariant to allele orientation;
+- quantification of zero-denominator pairs by population comparison and carrier group:
+  none occur, under either orientation;
+- leave-one-carrier-out, leave-one-marker-out, exclusion-ring localisation, the *crt*
+  negative control and permutation null calibration, all under the 5,308 orientation.
 
 ### Resolved: the 514 / 515 Chittagong carrier count
 
@@ -187,12 +245,21 @@ Earlier versions of this README listed an unreconciled discrepancy between the
 Chittagong GEAA carrier count of 514 and the usable-pair counts in T26 and T28,
 which imply 515. This is resolved, and neither number is wrong.
 
-Two samples meet the four-codon GEAA criterion but cannot be assigned a
-confirmed five-codon haplotype, and one of them is a Chittagong GEAA carrier
-with an unresolvable `dhps_436` call. The four-codon cohort of 1,734 therefore
-contains 515 Chittagong carriers, while the 1,732-sample five-codon population
-used for every locus-level analysis contains 514. The manuscript states this:
-two further samples met the four-codon criterion alone and were not used.
+Two samples meet the four-codon GEAA criterion but lack a confirmed single call
+at codon 436 (`dhps_436[S]`) and so cannot be assigned a five-codon haplotype.
+One of them, `RCN03123`, is a Chittagong GEAA carrier whose codon 436 is
+reported as `A,S` — a heterozygous call from a mixed infection, not a failed
+genotype. The four-codon cohort of 1,734 therefore contains 515 Chittagong
+carriers, while the 1,732-sample five-codon population used for every
+locus-level analysis contains 514.
+
+This was confirmed against the cohort rather than inferred: rebuilding the
+eligibility filter over the four core windows reproduces 1,732 samples
+(Tripura 30, Chittagong 859, Myanmar 843) and 1,734 under the four-codon
+definition, with `RCN03123` the single differing Chittagong GEAA carrier.
+Note that 42 Bangladesh quality-passing four-codon GEAA carriers have
+heterozygous 436 calls; all but one are removed by the 90% window call-rate
+requirement before the cohort is formed.
 
 Seventeen phases are recorded in the analysis log, including those that were
 withdrawn or corrected.
@@ -213,4 +280,3 @@ Dr C. K. Bhusal, All India Institute of Medical Sciences, Gorakhpur
 ## Licence
 
 MIT
-
