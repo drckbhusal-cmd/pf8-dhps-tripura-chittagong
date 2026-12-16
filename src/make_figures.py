@@ -1,14 +1,23 @@
-"""Build every manuscript figure from the saved result tables.
+"""Build the manuscript figures that are derived from saved result tables.
 
 No analysis value is hardcoded in this file. Each figure names the CSV it
 reads, and the script prints that provenance as it runs, so a figure can
 always be traced back to the table it came from.
 
   Supplementary Fig. S1   T1_resistance_by_population.csv
-  Figure 1                T2b_mixedness_sensitivity.csv  (falls back to
+  Figure 2                T2b_mixedness_sensitivity.csv  (falls back to
                           T21_pairs_unfiltered.csv with a warning)
-  Figure 2                T34_final_all_windows.csv + T36_crt_final.csv
-  Figure 3                T37_profile_AGEAA.csv + T37b_profile_GEAA.csv
+
+Figures 1, 3 and 4 and Supplementary Fig. S2 are built by make_fig1.py,
+make_fig_background.py, make_fig_ring.py and make_fig_loo.py respectively.
+
+Earlier revisions of this script also built a four-window forest plot and an
+exclusion-ring profile, numbered Figure 2 and Figure 3 at the time. Both were
+superseded during revision: the forest plot by Figure 3 (control-window
+background) and the profile by Figure 4 (exclusion ring), which are computed
+at 10,000 permutations under the allele orientation described in the Methods.
+Those sections have been removed rather than renumbered, because the tables
+they read (T34, T36, T37, T37b) predate the orientation correction.
 
 Usage:
     python make_figures.py --root /path/to/results/tables --out /path/to/figs
@@ -113,15 +122,15 @@ fig.savefig(os.path.join(OUT, "figS1.png"), dpi=300)
 plt.close(fig)
 
 
-# ===================================================================== Fig. 1
-print("\nFigure 1")
+# ===================================================================== Fig. 2
+print("\nFigure 2")
 pairs = load("T2b_mixedness_sensitivity.csv", required=False)
 RESTRICTION = "monoclonal samples (Fws > 0.95)"
 if pairs is None:
     pairs = load("T21_pairs_unfiltered.csv")
     RESTRICTION = "ALL quality-passing samples"
     print("  WARNING: T2b_mixedness_sensitivity.csv not found.")
-    print("  Figure 1 will be built from ALL samples, which is NOT the")
+    print("  Figure 2 will be built from ALL samples, which is NOT the")
     print("  version described in the manuscript. Run")
     print("  save_monoclonal_pairs.py first to generate T2b.")
 
@@ -208,118 +217,11 @@ for ax, tag in ((a1, "a"), (a2, "b")):
     ax.text(-0.085, 1.03, tag, transform=ax.transAxes,
             fontsize=12, fontweight="bold", va="bottom")
 fig.subplots_adjust(left=0.13, right=0.98, top=0.89, bottom=0.26)
-fig.savefig(os.path.join(OUT, "fig1.png"), dpi=300,
+fig.savefig(os.path.join(OUT, "fig2.png"), dpi=300,
             bbox_inches="tight", pad_inches=0.12)
 plt.close(fig)
 print("  restriction used:", RESTRICTION)
 
-
-# ===================================================================== Fig. 2
-print("\nFigure 2")
-t34 = load("T34_final_all_windows.csv")
-t36 = load("T36_crt_final.csv")
-
-GEAA_K = [d for d in t34.definition.unique() if d.startswith("GEAA")][0]
-AGEAA_K = [d for d in t34.definition.unique() if d.startswith("AGEAA")][0]
-WINLAB = {"dhps": "$dhps$\n(locus)", "chr4": "chr4\n(contains $dhfr$-ts)",
-          "chr2": "chr2\n(putative neutral)",
-          "chr11": "chr11\n(putative neutral)"}
-
-fig, ax = plt.subplots(figsize=(7.4, 4.4))
-yc, y = [], 0.0
-for win in ("dhps", "chr4", "chr2", "chr11"):
-    nm = None
-    for defn, col, mk in ((GEAA_K, BLUE, "o"), (AGEAA_K, ORANGE, "s")):
-        r = t34[(t34.definition == defn) & (t34.window == win)].iloc[0]
-        nm = int(r["markers"])
-        val, sd, z = float(r["excess"]), float(r["null_sd"]), float(r["z"])
-        ax.errorbar(val, y, xerr=2 * sd, fmt=mk, color=col, markersize=7,
-                    elinewidth=1.6, capsize=3.5, capthick=1.4, zorder=3,
-                    markeredgecolor="white", markeredgewidth=0.8)
-        lbl = "z ≈ 0" if abs(z) < 0.05 else f"z {z:+.1f}"
-        ax.text(val + 2 * sd + 0.006, y, lbl, va="center", ha="left",
-                fontsize=8, color=col)
-        y -= 1.0
-    yc.append((WINLAB[win], nm, y + 1.5))
-    y -= 0.8
-
-r = t36.iloc[0]
-val, sd, z, nm = (float(r["excess"]), float(r["null_sd"]),
-                  float(r["z"]), int(r["markers"]))
-ax.errorbar(val, y, xerr=2 * sd, fmt="D", color=GREEN, markersize=6.5,
-            elinewidth=1.6, capsize=3.5, capthick=1.4, zorder=3,
-            markeredgecolor="white", markeredgewidth=0.8)
-ax.text(val + 2 * sd + 0.006, y, f"z {z:+.1f}", va="center", ha="left",
-        fontsize=8, color=GREEN)
-yc.append(("$crt$\n(CVIET carriers)", nm, y))
-
-ax.axvline(0, color=GREY, linestyle="--", linewidth=1.0, zorder=2)
-ax.set_yticks([p for *_, p in yc])
-ax.set_yticklabels([l for l, *_ in yc], fontsize=9)
-for lab, nm, p in yc:
-    ax.text(-0.052, p + (0.55 if lab.startswith("$crt$") else 1.25),
-            f"{nm} markers", fontsize=7.5, color=GREY, va="bottom")
-ax.set_xlabel("Carrier-specific excess over the permutation null")
-ax.set_xlim(-0.055, 0.215)
-ax.set_ylim(y - 0.9, 1.0)
-ax.grid(axis="x", color="#E6E6E6", linewidth=0.7)
-ax.set_axisbelow(True)
-ax.spines["left"].set_visible(False)
-ax.tick_params(axis="y", length=0)
-h = [plt.Line2D([], [], color=BLUE, marker="o", linestyle="", markersize=7),
-     plt.Line2D([], [], color=ORANGE, marker="s", linestyle="", markersize=7),
-     plt.Line2D([], [], color=GREEN, marker="D", linestyle="", markersize=6.5)]
-ax.legend(h, ["GEAA carriers (4-codon, pre-specified)",
-              "AGEAA carriers (5-codon, post hoc)",
-              "CVIET carriers (separate definition)"],
-          frameon=False, fontsize=8.5, loc="lower right",
-          bbox_to_anchor=(1.0, 0.02))
-fig.savefig(os.path.join(OUT, "fig2.png"), dpi=300,
-            bbox_inches="tight", pad_inches=0.12)
-plt.close(fig)
-
-
-# ===================================================================== Fig. 3
-print("\nFigure 3")
-ta = load("T37_profile_AGEAA.csv").sort_values("mask_kb")
-tg = load("T37b_profile_GEAA.csv").sort_values("mask_kb")
-assert list(ta.mask_kb) == list(tg.mask_kb), "profile radii differ"
-assert list(ta.markers) == list(tg.markers), "marker counts differ"
-
-xp = np.arange(len(tg))
-fig, ax = plt.subplots(figsize=(6.6, 4.2))
-for d, col, mk, lab in ((ta, ORANGE, "s", "AGEAA (5-codon, post hoc)"),
-                        (tg, BLUE, "o", "GEAA (4-codon, pre-specified)")):
-    ax.plot(xp, d.excess.values, color=col, linewidth=2.0, zorder=2, label=lab)
-    for xi, v, z in zip(xp, d.excess.values, d.z.values):
-        filled = abs(z) >= 3
-        ax.plot(xi, v, mk, color=col if filled else "white",
-                markeredgecolor=col, markeredgewidth=1.8,
-                markersize=8, zorder=3)
-ax.axhline(0, color=GREY, linestyle="--", linewidth=1.0, zorder=1)
-top = ax.secondary_xaxis("top")
-top.set_xticks(xp)
-top.set_xticklabels([str(int(m)) for m in tg.markers], fontsize=8)
-top.set_xlabel("Markers retained in the window", fontsize=8.5, labelpad=6)
-top.tick_params(length=0)
-top.spines["top"].set_visible(False)
-ax.set_xticks(xp)
-ax.set_xticklabels([str(int(k)) for k in tg.mask_kb])
-ax.set_xlabel("Markers within ± kb of $dhps$ excluded")
-ax.set_ylabel("Carrier-specific excess over the null")
-ax.set_xlim(-0.35, len(xp) - 0.5)
-ax.set_ylim(-0.05, 0.158)
-ax.set_yticks([-0.05, -0.025, 0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15])
-ax.grid(axis="y", color="#E6E6E6", linewidth=0.7)
-ax.set_axisbelow(True)
-ax.text(0.02, 0.03, "filled symbols, z ≥ 3", transform=ax.transAxes,
-        fontsize=7.5, color=GREY)
-ax.legend(frameon=False, fontsize=8.5, loc="upper right",
-          bbox_to_anchor=(1.0, 0.97))
-fig.savefig(os.path.join(OUT, "fig3.png"), dpi=300,
-            bbox_inches="tight", pad_inches=0.12)
-plt.close(fig)
-
-print("\ndone: figS1.png, fig1.png, fig2.png, fig3.png")
+print("\ndone: figS1.png, fig2.png")
 if RESTRICTION != "monoclonal samples (Fws > 0.95)":
-    print("NOTE: Figure 1 does not match the manuscript — see warning above.")
+    print("NOTE: Figure 2 does not match the manuscript - see warning above.")
