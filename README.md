@@ -1,4 +1,4 @@
-# Carrier-associated genomic similarity at dhps in Plasmodium falciparum across the India–Bangladesh–Myanmar corridor
+# Assessing *Plasmodium falciparum* *dhps*-flanking similarity across India, Bangladesh and Myanmar: sensitivity to allele coding, haplotype definition and genomic background
 
 Analysis of MalariaGEN Pf8 (2025 release) testing whether parasites carrying the
 same *dhps* sulfadoxine-resistance haplotype in Tripura and in Chittagong
@@ -10,6 +10,26 @@ non-carriers from those populations, and whether any such excess is specific to
 The statistic is **identity by state, not identity by descent**. No claim of
 common descent, parasite movement or cross-border transmission is made or
 supported by this analysis.
+
+## Headline result
+
+**The prespecified test was inconclusive.** Under the allele orientation specified in
+the Methods, the four-codon GEAA Jaccard excess is +0.0221 (*z* = 1.41, *p* = 0.081,
+10,000 permutations).
+
+**The association is not exceptional against genomic background.** Computed in eleven
+100 kb control windows selected by a rule fixed before those windows were analysed, the
+standardised association ranges from *z* = −5.33 to +5.01 (mean −0.31, SD 3.25) — a
+spread roughly three times that of the within-window permutation null, which is
+standardised to unit variance by construction. The *dhps* window ranks **second of
+twelve** under four-codon concordance, behind a neutral window at the midpoint of
+chromosome 3, and fourth of twelve under the prespecified Jaccard specification. It
+ranks first under both five-codon (AGEAA) specifications, which are post hoc.
+
+**What the data do support** is an association concentrated within about 1 kb of the
+coding sequence, carried by two markers, whose apparent strength depends on allele
+coding, haplotype definition and the comparison set. Those three dependencies are the
+subject of the paper.
 
 ## Data
 
@@ -227,8 +247,11 @@ docs/                         verification map, analysis log export
 
 ## Status
 
-The reported analyses have been re-executed under the corrected allele orientation, and
-the manuscript is being revised accordingly. Work completed during that reanalysis:
+All reported analyses have been re-executed under the corrected allele orientation at
+10,000 permutations, and the manuscript has been revised accordingly. The strong
+locus-specificity claim has been withdrawn; the paper now reports the prespecified
+result, the exploratory results, and the genomic-background comparison that limits what
+either can support. Work completed during that reanalysis:
 
 - the monoclonal-restricted repeat of the primary *dhps* comparison (Fᵥₛ > 0.95;
   1,679 of 1,732 samples), which changes no conclusion under either orientation;
@@ -237,7 +260,13 @@ the manuscript is being revised accordingly. Work completed during that reanalys
 - quantification of zero-denominator pairs by population comparison and carrier group:
   none occur, under either orientation;
 - leave-one-carrier-out, leave-one-marker-out, exclusion-ring localisation, the *crt*
-  negative control and permutation null calibration, all under the 5,308 orientation.
+  negative control and permutation null calibration, all under the 5,308 orientation;
+- a genomic-background comparison across eleven additional 100 kb control windows,
+  selected by a rule and gene-exclusion screen fixed before those windows were analysed
+  (notebook 18; tables T48 to T51). Three of fourteen candidate windows were excluded by
+  the screen: chromosomes 4 and 6 for *var* / *rifin* overlap, chromosome 13 for *trap*;
+- a study-stratified permutation (15 to 23 strata), which changes the standardised
+  association by at most 0.07 under any specification.
 
 ### Resolved: the 514 / 515 Chittagong carrier count
 

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 title: >-
-  Carrier-associated genomic similarity at dhps in Plasmodium
-  falciparum across the India–Bangladesh–Myanmar corridor: an
-  analysis of MalariaGEN Pf8
+  Assessing Plasmodium falciparum dhps-flanking similarity across
+  India, Bangladesh and Myanmar: sensitivity to allele coding,
+  haplotype definition and genomic background
 message: >-
   If you use this software or the analysis it implements, please cite both
   this repository and the MalariaGEN Pf8 data resource.
