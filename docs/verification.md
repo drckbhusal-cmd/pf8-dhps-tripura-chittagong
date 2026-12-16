@@ -1,100 +1,215 @@
 # Verification map
 
-This lists every quantitative claim in the manuscript against the saved result table it came from, so each can be checked directly rather than recomputed. Section B lists values that no saved table backs — those cannot be verified from the deposited outputs and need the pipeline re-run. Section C covers references. Section D lists the Discussion claims where the wording carries the most weight.
+This lists every quantitative claim in the manuscript against the saved result table it came from, so each can be checked directly rather than recomputed. Section B lists values that no saved table backs — those cannot be verified from the deposited outputs and need the pipeline re-run. Section C covers references. Section D lists the Discussion claims where the wording carries the most weight. Section E lists open items.
 
-This file accompanies the manuscript. Tables named here are in
-`results/tables/`; those marked superseded are in
-`results/tables/superseded/`.
+This file accompanies the manuscript. Tables named here are in `results/tables/`; those marked superseded are in `results/tables/superseded/`.
 
-## A. Reported values and their source tables
+## A note on allele orientation, which affects most of section A
+
+The Methods state that minor-allele orientation was fixed using allele frequencies computed in the 5,308-sample marker-filtering cohort. The code fixed orientation in the 1,732-sample analytical cohort. Two of the 25 *dhps*-window markers flip between the two rules — 524,357 (AF 0.5279 in 5,308, 0.4371 in 1,732) and 536,891 (0.5212, 0.3918) — and a third, 562,548, sits at 0.4977 and nearly flips. Because the Jaccard index counts shared minor alleles, it is not invariant to this choice, and the two rules give materially different results for the primary contrast.
+
+Every Jaccard value in this file is therefore labelled with the cohort that defined allele frequency: **Jac-1732** for the specification as implemented in the original run, **Jac-5308** for the specification as described in the Methods. **Conc** denotes genotype concordance, which counts shared genotypes of either allele and is invariant to orientation.
+
+Genotype concordance is reported alongside Jaccard throughout as the orientation-free comparator. The 25-marker set is primary; the pruned sets in section A.4 are sensitivity analyses. The GEAA contrast remains the primary analysis under both orientations, including where it does not reach conventional significance.
+
+Audit of the two orientations, marker by marker: `T44_orientation_audit.csv`.
+
+## A.1 Cohort, carriers and window definitions
+
+| Reported value | Where it appears | Source |
+|---|---|---|
+| 7,031 / 5,308 / 1,732 cohort ladder | Table 1, Abstract, Results | derived during cohort construction; reproduced in notebook 17 |
+| 30 / 859 / 843 by population | Table 1, Fig. 1, Abstract | cohort construction; reproduced in notebook 17 |
+| 1,734 four-codon cohort (30 / 860 / 844) | Methods | reproduced in notebook 17 |
+| 15 / 514 / 330 GEAA carriers | Methods, Fig. 1, Abstract | reproduced in notebook 17 — **resolved**, see section B note |
+| 14 / 386 / 306 AGEAA carriers | Methods | reproduced in notebook 17 |
+| 1,679 of 1,732 monoclonal (F<sub>ws</sub> > 0.95) | Methods, Results | `T1_resistance_by_population` |
+| Monoclonal fractions 58.1% / 90.9% | Methods, Results | `T1`, monoclonal_Fws_gt_0.95 ÷ n |
+| *dhps* window Pf3D7_08_v3:500,003–599,908, 7,452 records, 25 markers | Methods, Table 2 legend | `dhps_100kb.vcf.gz`; notebook 18 |
+| chr4 window Pf3D7_04_v3:700,315–800,000, 9,235 records, 33 markers | Table 2 legend | `dhfr_100kb.vcf.gz`; notebook 18 |
+| chr2 window Pf3D7_02_v3:400,096–500,000, 9,222 records, 46 markers | Table 2 legend | `ctl2_100kb.vcf.gz`; notebook 18 |
+| chr11 window Pf3D7_11_v3:1,000,013–1,099,997, 9,662 records, 21 markers | Table 2 legend | `ctl11_100kb.vcf.gz`; notebook 18 |
+
+## A.2 Primary contrast, *dhps* window
+
+All values from `T51_control_distribution_10k.csv` and `T52_cohort_orientation_10k.csv` (10,000 permutations). Carrier counts Tripura / Bangladesh / Myanmar: GEAA 15 / 514 / 330, AGEAA 14 / 386 / 306.
+
+| Carriers | Specification | Observed | Null mean ± SD | Excess | z | p |
+|---|---|---|---|---|---|---|
+| GEAA | Jac-1732 | +0.1249 | +0.0569 ± 0.0155 | +0.0680 | 4.37 | 0.0001 |
+| GEAA | **Jac-5308** | +0.1045 | +0.0824 ± 0.0156 | **+0.0221** | **1.41** | **0.081** |
+| GEAA | Conc | +0.0777 | +0.0385 ± 0.0083 | +0.0392 | 4.74 | 0.0001 |
+| AGEAA | Jac-1732 | +0.1836 | +0.0567 ± 0.0167 | +0.1269 | 7.58 | 0.0001 |
+| AGEAA | Jac-5308 | +0.1691 | +0.0825 ± 0.0169 | +0.0866 | 5.12 | 0.0001 |
+| AGEAA | Conc | +0.1023 | +0.0385 ± 0.0089 | +0.0638 | 7.15 | 0.0001 |
+
+Superseded: the published `+0.0685 excess, z 4.4, p 0.0005` in `T34_final_all_windows` is the Jac-1732 figure. It reconciles with the notebook 17 rerun (+0.0682, z 4.47) to within Monte Carlo noise; it is a reconciliation, not an identity, because the permutation draws differ.
+
+Marker decomposition of the orientation effect (GEAA, Jac, 5,308 baseline +0.0222 / z 1.48): reorienting 524,357 alone gives +0.0430 / 2.86; 536,891 alone +0.0454 / 2.98; both +0.0682 / 4.49; excluding both +0.0597 / 4.01. Near-additive — predicted +0.0662 against actual +0.0682. Source: `T45_marker_correlation.csv`.
+
+Flipped-marker counts per window, cohort rule against markerset rule: *dhps* 7 / 9, chr4 10 / 10, chr2 4 / 4, chr11 7 / 6.
+
+## A.3 Control windows
+
+All values from `T47_table2_windows.csv`. Supersedes the chr4 / chr2 / chr11 rows of `T34_final_all_windows`.
+
+| Window | Carriers | Jac-1732 (z) | Jac-5308 (z) | Conc (z) |
+|---|---|---|---|---|
+| chr4 (*dhfr-ts*) | GEAA | −0.0048 (−0.42) | −0.0220 (−1.94) | +0.0021 (0.36) |
+| chr4 (*dhfr-ts*) | AGEAA | −0.0001 (−0.01) | −0.0177 (−1.45) | +0.0065 (1.04) |
+| chr2 (neutral) | GEAA | −0.0093 (−1.35) | −0.0093 (−1.35) | −0.0007 (−0.30) |
+| chr2 (neutral) | AGEAA | −0.0118 (−1.53) | −0.0118 (−1.53) | +0.0014 (0.50) |
+| chr11 (neutral) | GEAA | −0.0218 (−1.71) | −0.0110 (−0.93) | **+0.0112 (2.01), p 0.024** |
+| chr11 (neutral) | AGEAA | −0.0154 (−1.13) | −0.0010 (−0.08) | **+0.0123 (2.04), p 0.019** |
+
+The chr11 concordance result is the one control that does not behave as a control. It is positive, in the same direction as the *dhps* signal, for both carrier definitions, at nominal p < 0.05. It must be reported as such. Multiplicity correction is **not** invoked, because it would be selected after seeing which window moved.
+
+Eleven additional control windows, defined by a rule fixed before those windows were analysed (chromosome midpoints ±50 kb, excluding windows overlapping declared resistance loci, major antigens and *var* / *rifin* / *stevor* / *surfin* families), establish the distribution of control-window behaviour. Window plan: `T48_control_window_plan.csv`. Gene-overlap screen: `T49_window_gene_overlaps.csv`. Results: `T51_control_distribution_10k.csv`. Three of 14 candidate windows were excluded — chromosome 4 (eight *var* / *rifin*), chromosome 6 (three *var* / *rifin*), chromosome 13 (*trap*, PF3D7_1335900).
+
+Across the eleven windows the GEAA concordance *z* ranges from −5.33 to +5.01 (mean −0.31, SD 3.25), against a within-window null standardised to unit variance. Ranked among twelve windows, *dhps* is **2nd** under GEAA concordance (*z* 4.74; chromosome 3 midpoint gives 5.01), **4th** under GEAA Jaccard (*z* 1.41), and **1st** under both AGEAA specifications (*z* 7.15 and 5.12). Empirical rank fractions 2/12, 4/12, 1/12, 1/12; the floor with eleven controls is 1/12 = 0.083. Ranked by unstandardised excess rather than *z*, *dhps* is 1st under all four specifications. These are reported as rank statistics, not *p* values: target and control windows are not exchangeable under a common genomic null.
+
+## A.4 Sensitivity analyses
+
+**Marker pruning** (5,308 orientation, representative marker = highest call rate; three representative-selection rules agree within 0.2 of z). Source: `T59_pruning_10k.csv` (10,000 permutations).
+
+| Threshold | Markers | GEAA Jac | GEAA Conc | AGEAA Jac | AGEAA Conc |
+|---|---|---|---|---|---|
+| none | 25 | +0.0221, z 1.41, p 0.081 | +0.0392, z 4.74, p 0.0001 | +0.0866, z 5.12, p 0.0001 | +0.0638, z 7.15, p 0.0001 |
+| r > 0.90 | 24 | +0.0232, z 1.50, p 0.070 | +0.0489, z 6.06, p 0.0001 | +0.0886, z 5.30, p 0.0001 | +0.0743, z 8.53, p 0.0001 |
+| r > 0.80 | 22 | −0.0033, z −0.22, p 0.58 | +0.0168, z 1.95, p 0.025 | +0.0619, z 3.76, p 0.0004 | +0.0416, z 4.49, p 0.0001 |
+
+The GEAA concordance result at r > 0.80 is substantially attenuated but remains nominally significant (p = 0.022). It does not collapse.
+
+**Marker redundancy.** Positions 591,335 and 591,344 are 9 bp apart with r = 1.000 exactly (1 − r = 0.000 × 10⁰), identical missingness (1,728 called each) and zero discordant calls across the cohort — they are one marker recorded twice. The three signal markers 547,377 / 551,179 / 554,568 are mutually correlated at r = 0.81–0.85. Source: `T45_marker_correlation.csv`.
+
+**Exclusion ring** (markers within a radius of the CDS removed). Monotone decay from radius 0 to 20 kb, crossing to negative, with a slight rebound at 30 kb. GEAA Jac 1.44 → −3.95; AGEAA Jac 5.21 → −2.33; GEAA Conc 4.77 → −1.57; AGEAA Conc 7.20 → −1.66. The 15 kb and 20 kb rows are identical because no marker lies between 12,001 and 23,659 bp from the CDS. Source: `T37b_profile_GEAA`, `T37_profile_AGEAA`, and the concordance columns added in notebook 17.
+
+**Leave-one-carrier-out.** No influential sample under any specification. GEAA Jac full 1.48, range 1.25–1.87; AGEAA Jac 5.25, range 4.61–5.08; GEAA Conc 4.82, range 4.28–4.98; AGEAA Conc 7.29, range 6.41–7.15. `RCN13940` is the single Tripura carrier that is GEAA but not AGEAA; dropping it *raises* the GEAA statistic (Jac 1.48 → 1.87; Conc 4.82 → 4.98). Source: `T31_leave_one_sample_out`, `T39_loo_samples_AGEAA`, extended in notebook 17.
+
+**Leave-one-marker-out.** Signal markers sit at 563, 823, 3,952 and 5,723 bp from the CDS under all four specifications. No single marker dominates — removing the strongest still leaves GEAA Conc z 2.69. The largest dilutors are 524,357 and 536,891 under Jaccard; 562,548 is the largest under concordance only. Source: `T30_leave_one_marker_out`, `T38_loo_markers_AGEAA`, extended in notebook 17.
+
+**Zero-denominator pairs.** Nil in every comparison and every carrier group, under both orientations. This closes the Jaccard-metric critique with numbers. Source: notebook 17.
+
+**Negative control (*crt*).** CVIET carriers 25 / 799 / 836; excess −0.0064, z −1.40. Reconciles with the published −0.0067, z −1.3. Source: `T36_crt_final`, reproduced in notebook 17.
+
+**Null calibration.** Mean z −0.082, SD 1.004, 4.0% above 1.64, 0.0% above 3.0. Reconciles with the published mean −0.004, SD 0.996, 3.0%. Source: `T33_calibration`, `T40_calibration_AGEAA`, reproduced in notebook 17.
+
+**IBD feasibility on the real marker set.** Median 9 informative sites per pair (IQR 7–10), with **99.7%** of pairs having ≥ 5, across the 7,710 Tripura–Chittagong carrier pairs. Informative sites are markers at which both members of a pair are called and at least one carries the minor allele, as oriented in the 5,308-sample cohort. The previously reported 95.5% is not reproducible under any pair set and is a second instance of the pre-cohort exploratory hmmIBD run leaking into the manuscript (see section B); it has been replaced. Pair retention is therefore **not** the obstacle to an IBD-based analysis; marker density within the window is. Source: notebook 17.
+
+## A.5 Other reported values, unaffected by orientation
 
 | Reported value | Where it appears | Source table |
 |---|---|---|
-| 7,031 / 5,308 / 1,732 cohort ladder | Table 1, Abstract, Results | derived during cohort construction; not a single CSV |
-| 30 / 859 / 843 by population | Table 1, Fig. 1, Abstract | cohort construction; cross-check T23 row totals |
-| 15 / 514 / 330 GEAA carriers | Methods, Fig. 1, Abstract | crosstab — DISPUTED, see section B |
-| 14 / 386 / 306 AGEAA carriers | Methods | crosstab |
-| 0.1249 observed, 0.0563 null, 0.0156 SD | Results, Fig. 1b, Table 2 | T34_final_all_windows, GEAA / dhps |
-| +0.0685 excess, z 4.4, p 0.0005 | Abstract, Results, Table 2 | T34_final_all_windows |
-| −0.0283 non-carrier contrast | Abstract, Results | T34_final_all_windows, non_carrier column |
-| 0.1836 / +0.1273 / z 7.7 (AGEAA) | Abstract, Results, Table 2 | T34_final_all_windows, AGEAA / dhps |
-| chr4 / chr2 / chr11 excesses and z | Table 2, Fig. 3 | T34_final_all_windows |
-| Eight direct contrasts, observed / null / excess / z | Table 3 | T35_final_contrasts |
-| Exclusion-ring profile, GEAA | Supplementary Table S4, Fig. 4 | T37b_profile_GEAA |
-| Exclusion-ring profile, AGEAA | Supplementary Table S4, Fig. 4 | T37_profile_AGEAA |
-| 10 kb p = 0.051 | Results, Supplementary Table S4 | T37b_profile_GEAA, 1,000 permutations |
-| 10 kb p = 0.041 | Results | T28_profile_final, 2,000 permutations |
-| crt: 83 markers, 25 / 5, −0.0067, z −1.3 | Results | T36_crt_final |
-| Leave-one-marker-out 3.2–5.3 / 5.6–8.8 | Results | T30_leave_one_marker_out / T38_loo_markers_AGEAA |
-| Marker 542,477 costs 1.3 z | Results | T30, delta_z column |
-| Leave-one-carrier-out 4.2–4.9 / 7.4–8.0 | Results, Discussion | T31_leave_one_sample_out / T39_loo_samples_AGEAA |
-| Calibration mean −0.004, SD 0.996, 3.0% ≥1.64 | Supplementary Results | T33_calibration (200 rows) |
-| Calibration mean +0.012, SD 0.923, 4.0% | Supplementary Results | T40_calibration_AGEAA |
-| Study-stratified 4.4→4.3, 7.6→7.5; 15→23 strata | Results | T43_study_stratified |
-| Genome-wide pair counts, all samples | Supplementary Table S3 | T21_pairs_unfiltered |
-| 328,750 / 1,316,315 / 81,530 comparisons | Abstract, Results, Discussion | T21_pairs_unfiltered, T22_border_summary |
-| 4,939 of 1,737,512 Thailand–Cambodia | Abstract, Results | T21_pairs_unfiltered |
-| Minima 8.36 / 8.48 / 8.67 / 9.12 × 10⁻⁴ | Results | T21_pairs_unfiltered, min column |
-| Resistance percentages and denominators | Supplementary Table S2, Fig. S1 | T1_resistance_by_population |
-| Monoclonal fractions 58.1% / 90.9% | Methods, Results | T1, monoclonal_Fws_gt_0.95 ÷ n |
-| Seven defining positions absent; none within 50 bp | Methods, Results, Supplementary Table S1 | T41b_codon_audit_published |
-| Correlations 0.582 / 0.555 at 12.9 / 12.5 kb | Supplementary Methods S3, Discussion | T16_marker_audit, T42_marker_correlations, T30 distances |
-| Sample flow 62→47→30 etc. | Supplementary Table S5 | T23_carrier_classification plus cohort counts |
+| Eight direct contrasts, observed / null / excess / z | Table 3 | `T35_final_contrasts`, re-reported under all three specifications in notebook 17 |
+| 10 kb p = 0.051 | Results, Supplementary Table S4 | `T37b_profile_GEAA`, 1,000 permutations |
+| 10 kb p = 0.041 | Results | `T28_profile_final`, 2,000 permutations |
+| Study-stratified 4.4 → 4.3, 7.6 → 7.5; 15 → 23 strata | Results | `T43_study_stratified` — **must be recomputed under the 5,308 orientation** |
+| Genome-wide pair counts, all samples | Supplementary Table S3 | `T21_pairs_unfiltered` |
+| 328,750 / 1,316,315 / 81,530 comparisons | Abstract, Results, Discussion | `T21_pairs_unfiltered`, `T22_border_summary` |
+| 4,939 of 1,737,512 Thailand–Cambodia | Abstract, Results | `T21_pairs_unfiltered` |
+| Minima 8.36 / 8.48 / 8.67 / 9.12 × 10⁻⁴ | Results | `T21_pairs_unfiltered`, min column |
+| Resistance percentages and denominators | Supplementary Table S2, Fig. S1 | `T1_resistance_by_population` |
+| Seven defining positions absent; none within 50 bp | Methods, Results, Supplementary Table S1 | `T41b_codon_audit_published` |
+| Correlations 0.582 / 0.555 at 12.9 / 12.5 kb | Supplementary Methods S3, Discussion | `T16_marker_audit`, `T42_marker_correlations`, `T30` distances |
+| Sample flow 62 → 47 → 30 etc. | Supplementary Table S5 | `T23_carrier_classification` plus cohort counts |
+| Myanmar 1,001 / 961 / 843 by admin level 1 | Supplementary Table S6 | notebook 17 |
 | Jacob overlap 58/62 and 1,147/1,315 | Results, Discussion | Supplementary Methods S1 partner-study counts |
-| hmmIBD retained 6,903 of 81,530 | Discussion, Supplementary S4 | feasibility run — settings not saved, see section B |
 
 ## B. Values no saved table backs
 
-| Value | Why it cannot be checked from saved outputs |
+| Value | Status |
 |---|---|
-| 514 Chittagong GEAA carriers | T26 and T28 record usable_TB = 7,725, which is 15 × 515, not 15 × 514. The Myanmar side reconciles exactly (4,950 = 15 × 330), so the formula is sound and the Chittagong count is in question. Resolve against the data before treating Fig. 1 or the Methods as final. |
-| All monoclonal pair counts and minima | 31,140 / 46,710 / 44,980 / 787,150 / 683,410 / 1,047,645 pairs, the numerators 0 / 0 / 0 / 0 / 18 / 4,254, the within-population counts 371 / 15 / 3 / 1, and every monoclonal minimum. Only the all-sample table (T21) was saved. The thirteen denominators are reconstructible from T1's monoclonal column; the numerators and minima are not. Reproduced byte-for-byte in the November verification run, so the values are not in doubt — the saved artefact is missing. |
-| Zero-denominator pair counts by group | Promised in an earlier draft and withdrawn, because the analysis never produced them. Needed if the Jaccard-metric critique is to be answered with numbers. |
-| hmmIBD informative-marker filter settings | The run that retained 6,903 pairs was exploratory and its parameters were not recorded. |
-| Two samples eligible on four codons but not five | Stated in Methods; the identities were not saved, so the sensitivity check cannot be run from deposited outputs. |
+| 514 Chittagong GEAA carriers | **Resolved.** The rebuilt cohort gives Bangladesh = 514 on the five-codon definition and 515 on four codons. The single differing sample is `RCN03123`, called `A,S` at codon 436 — a heterozygous call in a mixed infection, not a failed genotype. 42 Bangladesh QC-pass GEAA carriers carry heterozygous 436 calls; all but this one are removed by the 90% window call-rate filter. The `usable_TB = 7,725 = 15 × 515` in `T26` and `T28` is the four-codon figure. Reproduced in notebook 17. |
+| Zero-denominator pair counts by group | **Resolved.** Nil throughout, under both orientations. See A.4. |
+| All monoclonal pair counts and minima | Unchanged. 31,140 / 46,710 / 44,980 / 787,150 / 683,410 / 1,047,645 pairs, numerators 0 / 0 / 0 / 0 / 18 / 4,254, within-population counts 371 / 15 / 3 / 1, and every monoclonal minimum. Only the all-sample table (`T21`) was saved. The thirteen denominators are reconstructible from `T1`'s monoclonal column; the numerators and minima are not. Reproduced byte-for-byte in the November verification run, so the values are not in doubt — the saved artefact is missing. Deposit as `T2b_mixedness_sensitivity.csv`, regenerated by `src/save_monoclonal_pairs.py`, which checks all thirteen against the reported values before writing. |
+| hmmIBD retained 6,903 of 81,530 | **Partly traced, not reconciled.** 81,530 = 62 × 1,315, which is the QC-pass Tripura × Bangladesh product, not the analytical cohort's 30 × 859 = 25,770. The figure therefore comes from a pre-cohort exploratory run. The README's "69% discarded" and the "6,903 of 81,530" (91.5% discarded) cannot both be right and neither is recoverable from preserved outputs. Both are recorded in the README; neither is reported in the manuscript. |
+| hmmIBD informative-marker filter settings | Unresolved. The run was exploratory and its parameters were not recorded. |
+| Two samples eligible on four codons but not five | Partly resolved — `RCN03123` is one, identified in notebook 17. The second has not been isolated. |
 
 ## C. References
 
 | Reference(s) | Verification status |
 |---|---|
-| 1–22, 24, 27–30 | Journal, year, volume and pages verified against PubMed records retrieved for this manuscript (per the existing verification note). |
+| 1–22, 24, 27–30 | Journal, year, volume and pages verified against PubMed records retrieved for this manuscript. |
 | 23 Jacob 2021 | Not recovered by that PubMed search; volume, article number and author list to be confirmed from the article. |
 | 25 Patgiri 2019 | Author list and article number to be confirmed. |
-| 26 Billows 2026 | Record verified (PMID 42115185) but carries no page field; article number 6318 to be confirmed. Its South Asia claims — lowest median IBD 0.002, weak dhps selection signals, India named as under-sampled — were read from the full text. |
-| 31 Guo 2025 | New. eLife 2025;14:RP101924, PMID 40827852, verified from the published article. Note it recommends hmmIBD; cite it for the marker-density mechanism only. |
-| 4, 5, 10, 13, 14, 15, 19 | Claims attributed to these rest on specific numerical details and should be checked against the full texts (per the existing note). |
-| 4 Vinayak 2010 | The AGEAA-on-AGKAA claim for Cambodian parasites was NOT independently verified here; it is corroborated for Indian parasites by Lumb. Worth confirming from the full text. |
+| 26 Billows 2026 | Record verified (PMID 42115185) but carries no page field; article number 6318 to be confirmed. Its South Asia claims — lowest median IBD 0.002, weak *dhps* selection signals, India named as under-sampled — were read from the full text. |
+| 31 Guo 2025 | eLife 2025;14:RP101924, PMID 40827852, verified from the published article. It recommends hmmIBD; cite for the marker-density mechanism only. |
+| 4, 5, 10, 13, 14, 15, 19 | Claims attributed to these rest on specific numerical details and should be checked against the full texts. |
+| 4 Vinayak 2010 | The AGEAA-on-AGKAA claim for Cambodian parasites was NOT independently verified here; it is corroborated for Indian parasites by Lumb. Confirm from the full text. |
 | 13 Lumb 2011 | Full text read: 193 single-clone infections, 15 microsatellite loci from −30 to +28.6 kb, haplotypes from 11 loci within ±8.9 kb, mutant He 0.55 against wild-type 0.80. |
 | 8 Mita 2011 | Full text read: 893 isolates, 12 countries, six lineages; Bangladesh is 135 isolates from Bandarban, 2007–2008, 53% triple mutant; India not included. |
 | 12 Alam 2011 | Full text read: 11 Thai provinces; AGEAA forms a lineage independent of SGEGA/SGNGA; Yala AGKAA parasites identical at flanking markers and at neutral loci on chromosomes 2 and 3. |
-| 16 Mishra 2014 | Full text checked for this revision: 42-day Kaplan–Meier, 76.6% (95% CI 64.1–85.2), study conducted in 2012. |
+| 16 Mishra 2014 | Full text checked: 42-day Kaplan–Meier, 76.6% (95% CI 64.1–85.2), study conducted in 2012. |
+| Pending additions | Two to three references on allele-coding conventions in similarity statistics, and on the effective number of independent markers under linkage. Not yet identified; to be found by search, not cited from memory. |
 
 ## D. Discussion claims worth the closest reading
 
 | Discussion claim | What to test it against |
 |---|---|
+| Allele coding materially affects the primary estimate | The load-bearing new claim. GEAA Jaccard moves from z 4.37 to z 1.41 on the orientation rule alone. Confirm the Abstract, Results and Conclusions all state which rule is primary and do not quote the larger figure without it. |
+| Genotype concordance supports the same direction | True under the 25-marker set (z 4.74) and at r > 0.90 (z 6.06), attenuated but nominally significant at r > 0.80 (z 1.95, p 0.025). Confirm nothing describes concordance as simply confirming the Jaccard result. |
+| Control windows show no comparable effect | **No longer unqualified.** chr11 concordance is positive at p 0.024 for GEAA and 0.019 for AGEAA. Any sentence asserting clean controls must be amended. |
 | Bandarban lies within Chittagong Division | True, and the division-level caveat is stated. Check nobody reads it as the same locality — our resolution stops at division. |
+| Chin and Rakhine are the Myanmar states bordering Bangladesh | Both, not Rakhine alone. Chin adjoins Bandarban and Rangamati; Kyauktaw, Soe *et al.*'s western site, is in Rakhine. The final Myanmar cohort contains 0 Rakhine samples and no Chin samples at all, which bounds what the Myanmar comparator can represent. |
 | Mita described lineage distribution but did not test carrier-conditioned SNP similarity | This replaced an earlier, wrong claim that Bangladeshi lineage assignments were unreported. Confirm against Mita's Figures 2 and 3. |
-| Alam's Yala case as the converse pattern | Their neutral loci are chromosomes 2 and 3; ours are 2, 4 and 11, so only chromosome 2 overlaps. Their design is within-population clonality, ours between-population carrier conditioning. The comparison is instructive, not a matched replication. |
-| Lumb's ±8.9 kb and our ring profile agree on scale | Stated as descriptive consistency. Confirm nobody upgrades it to independent corroboration of haplotype length. |
-| Correlation scan and ring profile agree at 12–13 kb | Same caution: one dataset, one carrier definition, so this is internal consistency rather than independent validation. |
-| Shared ancestry and convergent selection both remain open | This is the load-bearing hedge of the paper. Every other claim should be consistent with it — check the Abstract, Conclusions and surveillance paragraph for drift. |
-| Collection-site and fine-scale structure remain partly open | The controls remove what affects all windows alike; they do not remove structure specific to dhps and correlated with carrier status. |
-| Mixed infection remains incompletely assessed | The primary test was never repeated under the monoclonal restriction. If that analysis is run, this paragraph and the limitations both change. |
+| Alam's Yala case as the converse pattern | Their neutral loci are chromosomes 2 and 3; ours are 2, 4 and 11, so only chromosome 2 overlaps. Their design is within-population clonality, ours between-population carrier conditioning. Instructive, not a matched replication. |
+| Lumb's ±8.9 kb and our ring profile agree on scale | Descriptive consistency only. Confirm nobody upgrades it to independent corroboration of haplotype length. |
+| Correlation scan and ring profile agree at 12–13 kb | Same caution: one dataset, one carrier definition — internal consistency, not independent validation. |
+| Shared ancestry and convergent selection both remain open | The load-bearing hedge of the paper. Every other claim should be consistent with it — check the Abstract, Conclusions and surveillance paragraph for drift. |
+| Collection-site and fine-scale structure remain partly open | The controls remove what affects all windows alike; they do not remove structure specific to *dhps* and correlated with carrier status. Label permutation accommodates marker dependence when constructing the null, but does not prevent correlated markers influencing the statistic and does not address residual fine-scale structure. |
+| Mixed infection remains incompletely assessed | The primary test has been repeated under the monoclonal restriction (`T57`): 1,679 of 1,732 samples, GEAA Jaccard *p* = 0.055, conclusions unchanged. The restriction removes few samples once the haplotype and window-completeness filters have been applied, so its power to assess the contribution of mixed infections is limited. The manuscript states this bound. |
 | Cross-border zeros are absence of qualifying sampled pairs | Not absence of movement, and not sensitivity to every degree of historical relatedness. Check Figure 2's legend and the Conclusions still respect that bound. |
-| Locus specificity rests on controls and paired contrasts | Not on the genome-wide zeros. The Discussion says so; confirm the Abstract does not imply otherwise. |
+| Locus specificity rests on controls and paired contrasts | Not on the genome-wide zeros. The Discussion says so; confirm the Abstract does not imply otherwise — and that neither overstates it now that chr11 is positive under concordance. |
 
 ## E. Open items
 
-- 514 against 515 Chittagong GEAA carriers — resolve against the data.
-- Genotype-concordance sensitivity analysis for the Jaccard metric.
-- Monoclonal-restricted repeat of the primary dhps test, with the surviving Tripura carrier count stated in advance.
-- Regenerate and deposit the monoclonal pair table (T21b).
-- Zero-denominator pair counts by window and comparison group.
-- hmmIBD filter settings for the feasibility run.
-- Ethics committee determination and reference.
-- Authors' contributions, affiliations, corresponding author.
-- AI-use declaration — text drafted, awaiting confirmation of which review rounds were human and which AI-assisted.
-- GitHub commit hash and Zenodo DOI; repository made public.
-- README line claiming the windows are restored from Drive is stale.
-- Bootstrap confidence interval for the principal contrast (optional, recommended).
+**Blocking submission**
+
+1. Authors' contributions, affiliations, corresponding author.
+2. AI-use declaration — text drafted, awaiting confirmation of which review rounds were human and which AI-assisted.
+3. GitHub commit hash and Zenodo DOI; repository made public. Placeholders `[FILL]` remain in Supplementary Methods S6.
+
+**Recommended before submission**
+
+4. Bootstrap confidence interval for the principal contrast.
+5. Regenerate and deposit the monoclonal pair table `T2b_mixedness_sensitivity.csv`, which `make_figures.py` reads for Figure 2. It was never saved. Without it the script falls back to `T21_pairs_unfiltered.csv` and prints a warning that the figure does not match the manuscript. `src/save_monoclonal_pairs.py` regenerates it and verifies its output against the thirteen pair counts already reported before writing.
+
+**Closed since the previous revision**
+
+- Control-window distribution across eleven rule-defined windows — complete; section A.3 reports it (`T48`, `T49`, `T51`).
+- Study-stratified analysis under the 5,308 orientation — complete (`T56`); changes the standardised association by at most 0.07.
+- Table 2 rebuilt (`T51`, `T52`); Tables 3 and 4 recomputed at 10,000 permutations (`T58`, `T59`); Figures 1, 3 and 4 and Supplementary Fig. S2 regenerated from scripts (`make_fig1.py`, `make_fig_background.py`, `make_fig_ring.py`, `make_fig_loo.py`). Figure 1b had displayed the superseded 1,732-orientation values and was rebuilt. Figure 2 and Supplementary Fig. S1 are built by `make_figures.py`, which was renumbered to the submitted figure order; its two superseded sections, which read the pre-orientation tables `T34`, `T36`, `T37` and `T37b`, were removed. `make_schematic.py` built the earlier Figure 1 from hardcoded pre-correction values and has been retired to `src/superseded/`.
+- Supplementary revised: S4 rewritten with the hmmIBD provenance traced; permutation counts corrected to 10,000; Supplementary Table S4 rebuilt; new S7 control-window methods; new Tables S7 and S8; new Fig. S2.
+- Monoclonal-restricted repeat of the primary test — complete (`T57`): 1,679 of 1,732 samples, GEAA Jaccard *p* = 0.055, all conclusions unchanged.
+- 514 against 515 Chittagong GEAA carriers — resolved, `RCN03123` identified.
+- Genotype-concordance sensitivity analysis — done, now reported as a primary column.
+- Zero-denominator pair counts by window and comparison group — nil throughout.
+- Ethics determination — not required; the study uses a publicly available database under its terms of use, cited and acknowledged.
+- Citation audit — 40 references, all 40 cited as superscripts, no orphans; six references orphaned by the Discussion rewrite were re-cited rather than deleted.
+
+**Not recoverable**
+
+- hmmIBD filter settings for the feasibility run, and the reconciliation of 6,903 / 81,530 against "69% discarded". Recorded in the README as a known defect; not reported in the manuscript. The previously reported 95.5% informative-pair figure traces to the same run and has been replaced by the recomputed 99.7% (section A.4).
+
+## F. Deposited result tables
+
+| Table | Contents |
+|---|---|
+| `T44_orientation_audit.csv` | Per-marker allele frequency and flip status under both cohorts |
+| `T45_marker_correlation.csv` | Pairwise marker correlations, *dhps* window |
+| `T46_marker_summary.csv` | Marker-level summary, *dhps* window |
+| `T47_table2_windows.csv` | Four core windows, three specifications, 2,000 permutations (superseded) |
+| `T48_control_window_plan.csv` | The 14 candidate control windows and the midpoint rule |
+| `T49_window_gene_overlaps.csv` | Gene-exclusion screen and outcome per candidate window |
+| `T50_control_distribution.csv` | Fifteen windows, 2,000 permutations (superseded) |
+| `T51_control_distribution_10k.csv` | Fifteen windows, 10,000 permutations — primary |
+| `T52_cohort_orientation_10k.csv` | Four core windows under the 1,732 orientation, 10,000 permutations |
+| `T53_exclusion_ring_10k.csv` | Exclusion-ring profile, four specifications |
+| `T54_lomo_10k.csv` | Leave-one-marker-out |
+| `T55_loco_10k.csv` | Leave-one-Tripura-carrier-out |
+| `T56_study_stratified_10k.csv` | 15-strata against 23-strata permutation |
+| `T57_monoclonal_10k.csv` | F<sub>ws</sub> > 0.95 restriction |
+| `T58_direct_contrasts_10k.csv` | Eight paired contrasts |
+| `T59_pruning_10k.csv` | LD-pruned marker sets |
+| `T60_carrier_noncarrier_10k.csv` | Carrier and non-carrier contrasts, *dhps* window |
