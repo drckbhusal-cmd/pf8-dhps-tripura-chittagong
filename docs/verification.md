@@ -268,6 +268,30 @@ stage. Those counts come from the Methods and from the cohort assertions in note
 01, and `make_fig1.py` says so in its docstring. Everything in panel b is read from
 `T60`.
 
+**Notebook to table map**
+
+The reanalysis was run interactively across six Colab notebooks between 13 and 17
+December 2026. They are deposited as they were run, renamed for what each produced
+and renumbered to follow the existing series. Nothing was rewritten, tidied or
+reconstructed after the fact.
+
+| Notebook | Date | Tables written |
+|---|---|---|
+| `18_orientation_audit_and_window_plan.ipynb` | 13 Dec | `T44`, `T45`, `T46`, `T47`, `T48`, `T49`; also builds the four core window VCFs |
+| `19_control_window_distribution_2k.ipynb` | 13 Dec | `T50` (2,000 permutations, superseded) |
+| `20_control_window_distribution_10k.ipynb` | 14 Dec | `T51`, `T52`, `T53` |
+| `21_sensitivity_analyses_10k.ipynb` | 14 Dec | `T54`, `T55`, `T56`, `T57`, `T58`, `T59` |
+| `22_carrier_noncarrier_10k.ipynb` | 16 Dec | `T60` |
+| `23_t2b_regeneration.ipynb` | 17 Dec | `T2b_mixedness_sensitivity.csv` (see section G) |
+
+**Their stored outputs include intermediate and superseded values.** Notebook 18 in
+particular carries output in 49 cells, some predating the allele-orientation
+correction and the move to 10,000 permutations. They are kept because they are
+evidence of what was actually run, not because every number in them is current.
+**Where a notebook output and a deposited table disagree, the table is
+authoritative**, and where the table and the manuscript disagree, this map records
+it. No value should be quoted from a notebook output.
+
 Earlier tables (`T16`–`T43` and the lower-case `t_*` files) remain in `results/tables/` as the pre-revision record. They are referenced in sections A–D where a claim traces to them, and are not part of the deposit index above.
 
 ## G. Figure 2 regeneration, 17 December 2026
