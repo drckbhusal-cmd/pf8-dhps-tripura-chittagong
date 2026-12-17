@@ -4,8 +4,11 @@
 # The versions in the comments are those recorded in cell 4 of
 # notebooks/13_geaa_exclusion_profile.ipynb, the only notebook that printed its
 # environment. Notebooks 20-22, which produced the published 10,000-permutation
-# values, did not record theirs. NumPy guarantees PCG64 stream stability across
-# releases, so the seeded permutation nulls reproduce regardless of version.
+# values, did not record theirs. Colab measured on 17 December 2026 reported
+# exactly these four versions on Python 3.13.18, so the Colab image appears not
+# to have moved over the analysis period; that is corroboration, not a record of
+# what those three notebooks ran under. NumPy guarantees PCG64 stream stability
+# across releases, so the seeded permutation nulls reproduce regardless.
 #
 # Two environments are involved. The analysis notebooks ran in Colab under the
 # versions in the comments. The deposited figures in results/figures/ were
@@ -15,6 +18,8 @@
 # byte-comparison on a different matplotlib will not match, because its output
 # bytes are not stable across releases.
 
+# Python 3.13.18 in Colab, measured 17 December 2026.
+
 numpy>=1.24          # 2.4.6
 pandas>=2.0          # 2.2.3
 scipy>=1.10          # 1.16.3
@@ -23,6 +28,8 @@ matplotlib>=3.7      # 3.10.0
 # System dependency, not installable with pip:
 #   bcftools >= 1.19   (window extraction from the remote VCFs)
 # On Debian/Ubuntu or Colab:  apt-get install -y bcftools
+# Colab does not ship bcftools; checked 17 December 2026, so this step is
+# required and not merely advisory.
 #
 # The notebooks are written for Google Colab and import google.colab to mount
 # Drive for the caches. That package is supplied by Colab and is not installable
