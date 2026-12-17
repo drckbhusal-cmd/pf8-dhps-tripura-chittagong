@@ -430,3 +430,22 @@ invariant to allele orientation. `T49_window_gene_overlaps` leaves `flagged` emp
 the eleven windows with no flagged gene. `T25` and `T29` leave cells empty where no
 typed SNP exists at a codon, which is the finding those tables report. `T33` and `T40`
 contain repeated values among 200 three-decimal draws, as expected.
+
+## I. The 18 November snapshot
+
+`runs/2026-11-18/` holds tables T16–T40 as written on 18 November 2026, before the
+re-execution of 19 November. Until 17 December the folder contained only a note; the
+tables themselves were on Drive at `pf8_cached_2026-11-18` and had never been
+committed, so the README's instruction to diff the folder against `results/tables/`
+could not be followed. The 25 tables were deposited on 17 December.
+
+The comparison was then rerun independently of `12_verification_rerun`, with
+`filecmp.cmp(..., shallow=False)`: **all 25 are byte-identical** to their counterparts
+in `results/tables/`. This confirms the claim the manuscript's repository README makes
+for the eighteen tables from notebooks 09, 10 and 11 (T23–T40), and extends it to the
+seven the claim did not cover (T16–T22).
+
+Nothing in the snapshot bears on the submitted results, which come from the December
+reanalysis at 10,000 permutations. Its value is that it makes the November
+reproducibility claim checkable by a reader rather than attested by a stored notebook
+output.
