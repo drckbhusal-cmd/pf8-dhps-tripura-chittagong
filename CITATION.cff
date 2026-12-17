@@ -7,27 +7,49 @@ message: >-
   If you use this software or the analysis it implements, please cite both
   this repository and the MalariaGEN Pf8 data resource.
 type: software
-# Affiliations and ORCIDs are pending for all authors but the first; add them
-# before the Zenodo archive is minted, and keep this list identical in order and
-# spelling to the manuscript's author block.
+# This list must stay identical in order and spelling to the manuscript's author
+# block. Rakesh Sehgal has no ORCID recorded; add one if he has it.
 authors:
   - family-names: Bhusal
     given-names: Chandra Kanta
-    affiliation: All India Institute of Medical Sciences, Gorakhpur, India
-    # orcid: 'https://orcid.org/0000-0000-0000-0000'
+    affiliation: >-
+      All India Institute of Medical Sciences, Gorakhpur, Uttar Pradesh
+      273008, India
+    orcid: 'https://orcid.org/0009-0003-9675-5060'
   - family-names: Kumar
     given-names: Karthick
+    affiliation: >-
+      Postgraduate Institute of Medical Education and Research, Chandigarh
+      160012, India
+    orcid: 'https://orcid.org/0009-0008-1802-295X'
   - family-names: Kaur
     given-names: Davinder
+    affiliation: >-
+      School of Allied and Health Care Sciences, Lovely Professional
+      University, Phagwara, Punjab 144411, India
+    orcid: 'https://orcid.org/0009-0006-5906-0210'
   - family-names: Sinha
     given-names: Shweta
+    affiliation: >-
+      Parul College of Applied and Health Sciences, Parul University,
+      Goa 403723, India
+    orcid: 'https://orcid.org/0000-0003-4097-7011'
   - family-names: Inoue
-    given-names: Shin-Ichi
+    given-names: Shin-ichi
+    affiliation: >-
+      Department of Immunology, Graduate School of Biomedical Sciences,
+      Nagasaki University, Nagasaki, Japan
+    orcid: 'https://orcid.org/0000-0003-1244-826X'
   - family-names: Sehgal
     given-names: Rakesh
+    affiliation: >-
+      Postgraduate Institute of Medical Education and Research, Chandigarh
+      160012, India
+    email: sehgalpgi@gmail.com
 contact:
   - family-names: Sehgal
     given-names: Rakesh
+    email: sehgalpgi@gmail.com
 repository-code: >-
   https://github.com/drckbhusal-cmd/pf8-dhps-tripura-chittagong
 abstract: >-
