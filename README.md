@@ -146,8 +146,8 @@ committed CSVs and contains no hardcoded analysis values, so a figure cannot dri
 the table behind it.
 
 Table numbers are not contiguous. Some were retired during the analysis and the
-numbering was not compacted, so that references in the analysis log continue to
-resolve. T7 is the only number between T1 and T60 that was never used: no
+numbering was not compacted, so that references in the notebooks and in
+`docs/verification.md` continue to resolve. T7 is the only number between T1 and T60 that was never used: no
 notebook writes it and no table of that number exists.
 
 Tables from earlier phases, whose numbering was later reassigned, are kept in
@@ -163,8 +163,8 @@ Defects in superseded notebooks are left in place rather than corrected, because
 record of the error is part of the evidence. Two defects affected the values reported in
 the manuscript and have been corrected: the allele orientation, and the marker
 redundancy noted below. For those, both the original and the corrected results are
-reported rather than the original being replaced silently. All are documented in the
-analysis log.
+reported rather than the original being replaced silently. All are documented in this
+section and in `docs/verification.md`.
 
 **`03_hmmibd` filters sites on a count, not a frequency.** The condition
 `np.minimum((g == 1).sum(), (g == 0).sum()) >= 1` admits a site at which a single
@@ -172,8 +172,9 @@ sample of 2,378 carries the alternate allele. The 329 sites it retained at *dhps
 are therefore mostly near-monomorphic and carry no information about relatedness.
 This, and not any property of the parasites, is why hmmIBD found about a dozen
 informative sites per pair and discarded most of them. Two retention figures were
-recorded for this run and are inconsistent: 69% of pairs discarded in the analysis log,
-against 6,903 of 81,530 retained (91.5% discarded) in earlier manuscript drafts. They
+recorded for this run and are inconsistent: 69% of pairs discarded, from a working note
+whose source was not preserved, against 6,903 of 81,530 retained (91.5% discarded) in
+earlier manuscript drafts. They
 could not be reconciled from the preserved outputs, and neither is reported. With the
 correct frequency
 filter the window holds 25 common variants. hmmIBD's own `discordance` field is
@@ -273,7 +274,7 @@ notebooks/                    one notebook per analysis phase
 runs/2026-11-18/              18 November snapshot of T16-T40, for diffing
 results/tables/               CSV output for the reported analyses
 results/tables/superseded/    earlier phases, numbering since reassigned
-docs/                         verification map, analysis log export
+docs/                         verification map
 ```
 
 ## Status
@@ -321,8 +322,8 @@ Note that 42 Bangladesh quality-passing four-codon GEAA carriers have
 heterozygous 436 calls; all but one are removed by the 90% window call-rate
 requirement before the cohort is formed.
 
-Seventeen phases are recorded in the analysis log, including those that were
-withdrawn or corrected.
+The notebook sequence is itself the record of the analysis, including the phases
+that were withdrawn or corrected. None has been removed.
 
 ## Citation
 
