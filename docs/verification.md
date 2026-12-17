@@ -2,6 +2,8 @@
 
 This lists every quantitative claim in the manuscript against the saved result table it came from, so each can be checked directly rather than recomputed. Section B lists values that no saved table backs — those cannot be verified from the deposited outputs and need the pipeline re-run. Section C covers references; all 40 are verified against published records. Section D lists the Discussion claims where the wording carries the most weight. Section E lists open items.
 
+The map works at the level of claim to source table. Where the manuscript reproduces a whole table (the control-window plan, the codon audit, the pair counts, the exclusion-ring profile), the map names the table rather than enumerating every cell; those cells are verified by the table being deposited. Individually reported values in the prose are listed separately.
+
 This file accompanies the manuscript. Tables named here are in `results/tables/`; those marked superseded are in `results/tables/superseded/`.
 
 ## A note on allele orientation, which affects most of section A
@@ -18,6 +20,7 @@ Audit of the two orientations, marker by marker: `T44_orientation_audit.csv`.
 
 | Reported value | Where it appears | Source |
 |---|---|---|
+| 33,325 release / 24,409 QC-pass | Methods | Pf8 release description, reference 22 |
 | 7,031 / 5,308 / 1,732 cohort ladder | Table 1, Abstract, Results | derived during cohort construction; reproduced in notebook 17 |
 | 30 / 859 / 843 by population | Table 1, Fig. 1, Abstract | cohort construction; reproduced in notebook 17 |
 | 1,734 four-codon cohort (30 / 860 / 844) | Methods | reproduced in notebook 17 |
@@ -115,6 +118,7 @@ The GEAA concordance result at r > 0.80 is substantially attenuated but remains 
 
 | Reported value | Where it appears | Source table |
 |---|---|---|
+| Non-carrier contrast −0.0639 (*z* −3.95), GEAA Jaccard | Results | `T60_carrier_noncarrier_10k.csv`; observed +0.0201 against a null of +0.0840 ± 0.0162. The sign is positive observed and negative in excess — the earlier reported −0.0283 observed value was superseded by the orientation correction. |
 | Eight direct contrasts, observed / null / excess / z | Table 3 | `T35_final_contrasts`, re-reported under all three specifications in notebook 17 |
 | Exclusion-ring profile | Results, Fig. 4 | `T53_exclusion_ring_10k`, 10,000 permutations. The earlier 10 kb *p* = 0.041 from `T28_profile_final` (2,000 permutations, pre-orientation) is not reported in the submitted manuscript. |
 | Study-stratified permutation, 15 → 23 strata | Results | `T56_study_stratified_10k`. Recomputed under the 5,308 orientation at 10,000 permutations; changes the standardised association by at most 0.07. Supersedes `T43_study_stratified`. |
@@ -204,7 +208,7 @@ The GEAA concordance result at r > 0.80 is substantially attenuated but remains 
 - Study-stratified analysis under the 5,308 orientation — complete (`T56`); changes the standardised association by at most 0.07.
 - Table 2 rebuilt (`T51`, `T52`); Tables 3 and 4 recomputed at 10,000 permutations (`T58`, `T59`); Figures 1, 3 and 4 and Supplementary Fig. S2 regenerated from scripts (`make_fig1.py`, `make_fig_background.py`, `make_fig_ring.py`, `make_fig_loo.py`). Figure 1b had displayed the superseded 1,732-orientation values and was rebuilt. Figure 2 and Supplementary Fig. S1 are built by `make_figures.py`, which was renumbered to the submitted figure order; its two superseded sections, which read the pre-orientation tables `T34`, `T36`, `T37` and `T37b`, were removed. `make_schematic.py` built the earlier Figure 1 from hardcoded pre-correction values and has been retired to `src/superseded/`.
 - Supplementary revised: S4 rewritten with the hmmIBD provenance traced; permutation counts corrected to 10,000; Supplementary Table S4 rebuilt; new S7 control-window methods; new Tables S7 and S8; new Fig. S2.
-- Monoclonal-restricted repeat of the primary test — complete (`T57`): 1,679 of 1,732 samples, GEAA Jaccard *p* = 0.055, all conclusions unchanged.
+- Monoclonal-restricted repeat of the primary test — complete (`T57`): 1,679 of 1,732 samples, including 14 of the 15 Tripura four-codon carriers. GEAA Jaccard +0.0266 (*z* 1.62, *p* 0.055), GEAA concordance +0.0415 (*z* 4.89), AGEAA Jaccard +0.0940 (*z* 5.26), AGEAA concordance +0.0678 (*z* 7.35). All four verified against `T57_monoclonal_10k.csv`; all conclusions unchanged.
 - 514 against 515 Chittagong GEAA carriers — resolved, `RCN03123` identified.
 - Genotype-concordance sensitivity analysis — done, now reported as a primary column.
 - Zero-denominator pair counts by window and comparison group — nil throughout.
