@@ -20,7 +20,6 @@ If auto-detection picks the wrong objects, set them by hand first:
 """
 import os
 import itertools
-from math import comb
 
 import numpy as np
 import pandas as pd

@@ -130,7 +130,10 @@ ax.legend(handles=handles, loc="upper left", frameon=False,
 
 fig.tight_layout(pad=0.6)
 fig.savefig(os.path.join(OUT, "Figure_background.png"), bbox_inches="tight", facecolor="white")
-fig.savefig(os.path.join(OUT, "Figure_background.pdf"), bbox_inches="tight", facecolor="white")
+# PDF output omits CreationDate, so re-rendering gives byte-identical files;
+# with the timestamp in place every run differs in that field alone.
+fig.savefig(os.path.join(OUT, "Figure_background.pdf"), bbox_inches="tight",
+            facecolor="white", metadata={"CreationDate": None})
 print("written")
 
 for lab in labels:

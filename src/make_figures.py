@@ -119,7 +119,9 @@ ax.set_axisbelow(True)
 ax.legend(frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0, 1.16))
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "figS1.png"), dpi=300)
-fig.savefig(os.path.join(OUT, "figS1.pdf"))
+# PDF output omits CreationDate, so re-rendering gives byte-identical files;
+# with the timestamp in place every run differs in that field alone.
+fig.savefig(os.path.join(OUT, "figS1.pdf"), metadata={"CreationDate": None})
 plt.close(fig)
 
 
@@ -220,8 +222,8 @@ for ax, tag in ((a1, "a"), (a2, "b")):
 fig.subplots_adjust(left=0.13, right=0.98, top=0.89, bottom=0.26)
 fig.savefig(os.path.join(OUT, "fig2.png"), dpi=300,
             bbox_inches="tight", pad_inches=0.12)
-fig.savefig(os.path.join(OUT, "fig2.pdf"),
-            bbox_inches="tight", pad_inches=0.12)
+fig.savefig(os.path.join(OUT, "fig2.pdf"), bbox_inches="tight",
+            pad_inches=0.12, metadata={"CreationDate": None})
 plt.close(fig)
 print("  restriction used:", RESTRICTION)
 

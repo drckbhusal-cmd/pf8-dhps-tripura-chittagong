@@ -149,6 +149,9 @@ axB.text(1, -4, "Calculations use unrounded values; the components shown here ar
          ha="left", va="center", fontsize=8, color=GREY)
 
 fig.savefig(os.path.join(OUT, "Figure_design.png"), bbox_inches="tight", facecolor="white")
-fig.savefig(os.path.join(OUT, "Figure_design.pdf"), bbox_inches="tight", facecolor="white")
+# PDF output omits CreationDate, so re-rendering gives byte-identical files;
+# with the timestamp in place every run differs in that field alone.
+fig.savefig(os.path.join(OUT, "Figure_design.pdf"), bbox_inches="tight",
+            facecolor="white", metadata={"CreationDate": None})
 print(f"written; check {OBS_C} - {NULL_M} = {round(OBS_C - NULL_M, 4)}"
       f"  z = {round(EXCESS / NULL_S, 2)}")

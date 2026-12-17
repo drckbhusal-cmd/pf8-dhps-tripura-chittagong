@@ -160,7 +160,10 @@ axA.legend(handles=handles, loc="upper left", frameon=False, fontsize=7,
 
 fig.tight_layout(pad=0.7, w_pad=1.6)
 fig.savefig(os.path.join(OUT, "Figure_loo.png"), bbox_inches="tight", facecolor="white")
-fig.savefig(os.path.join(OUT, "Figure_loo.pdf"), bbox_inches="tight", facecolor="white")
+# PDF output omits CreationDate, so re-rendering gives byte-identical files;
+# with the timestamp in place every run differs in that field alone.
+fig.savefig(os.path.join(OUT, "Figure_loo.pdf"), bbox_inches="tight",
+            facecolor="white", metadata={"CreationDate": None})
 print("written")
 for name in ORDER:
     a = np.asarray(LOMO[name]) - FULL[name]

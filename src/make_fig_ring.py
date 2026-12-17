@@ -107,7 +107,10 @@ ax.legend(loc="upper right", frameon=False, fontsize=7,
 
 fig.tight_layout(pad=0.6)
 fig.savefig(os.path.join(OUT, "Figure_ring.png"), bbox_inches="tight", facecolor="white")
-fig.savefig(os.path.join(OUT, "Figure_ring.pdf"), bbox_inches="tight", facecolor="white")
+# PDF output omits CreationDate, so re-rendering gives byte-identical files;
+# with the timestamp in place every run differs in that field alone.
+fig.savefig(os.path.join(OUT, "Figure_ring.pdf"), bbox_inches="tight",
+            facecolor="white", metadata={"CreationDate": None})
 print("written")
 for name, z, _, _, _ in SER:
     print(f"{name:20s} r=0 {z[0]:5.2f} -> r=1kb {z[1]:5.2f}  drop {z[0]-z[1]:5.2f}")
