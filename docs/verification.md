@@ -293,7 +293,7 @@ reconstructed after the fact.
 | `22_carrier_noncarrier_10k.ipynb` | 16 Dec | `T60` |
 | `23_t2b_regeneration.ipynb` | 17 Dec | `T2b_mixedness_sensitivity.csv` (see section G) |
 
-**Notebook audit, 17 December 2026.** All 23 notebooks were scanned cell by cell.
+**Notebook audit, 17 December 2026.** All 23 notebooks were scanned cell by cell. Notebooks 01–11 carry their original section headings; notebooks 12–23 had none, so a single markdown heading was added to each on 17 December stating what the notebook does, which tables it writes and where the cells worth reading are. Each heading says it was added then. **No code cell and no stored output was altered**, verified cell by cell against the preceding commit.
 All parse as valid JSON (notebook 01 required a one-character fix, committed that day).
 None contains a token, password, API key or email address; the only paths are
 `/content/drive/MyDrive/pf8_project`.
