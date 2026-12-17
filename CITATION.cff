@@ -10,7 +10,6 @@ type: software
 authors:
   - family-names: Bhusal
     given-names: C. K.
-    name-prefix: Dr
     affiliation: All India Institute of Medical Sciences, Gorakhpur, India
     # orcid: 'https://orcid.org/0000-0000-0000-0000'
 repository-code: >-
@@ -61,3 +60,4 @@ references:
     year: 2025
     volume: '10'
     start: 325
+    doi: 10.12688/wellcomeopenres.24031.1
