@@ -293,6 +293,38 @@ reconstructed after the fact.
 | `22_carrier_noncarrier_10k.ipynb` | 16 Dec | `T60` |
 | `23_t2b_regeneration.ipynb` | 17 Dec | `T2b_mixedness_sensitivity.csv` (see section G) |
 
+**Notebook audit, 17 December 2026.** All 23 notebooks were scanned cell by cell.
+All parse as valid JSON (notebook 01 required a one-character fix, committed that day).
+None contains a token, password, API key or email address; the only paths are
+`/content/drive/MyDrive/pf8_project`.
+
+Twenty-nine stored error tracebacks remain in the notebooks. **Every one is followed
+by a cell that ran cleanly**, and none propagated into a deposited table. Most are
+interactive artefacts: `NameError` after a Colab runtime recycled, a transient
+`HTTPError` on a Sanger fetch, a mistyped cell retyped in the next. Two are
+deliberate assertions that caught real errors, and both are worth reading as
+evidence rather than as defects:
+
+- **Notebook 19, cell 4** — `AssertionError: cohort size wrong`. The cell filtered on
+  the *dhps* window alone and obtained 1,893 samples (38 / 967 / 888). Cell 6 applied
+  the four-window call-rate filter and obtained **1,732 (30 / 859 / 843), GEAA
+  15 / 514 / 330, AGEAA 14 / 386 / 306, 15 strata**, printing "COHORT REBUILD VERIFIED".
+  `T50` was written afterwards, in cell 7. This is the cohort-filter error being caught
+  by its own check.
+- **Notebook 18, cell 49** — `AssertionError: FLAG regex is not matching`. The
+  gene-exclusion screen had returned zero flagged genes genome-wide and failed to flag
+  any of the declared loci, which would have silently passed every candidate control
+  window. Cell 51 reports **285 flagged genes genome-wide, 19 of 19 declared loci
+  located, "filter is live"**. The control-window exclusions in `T49` come from the
+  corrected run.
+
+Three structural points. **Notebook 18 is a strict superset of notebook 17**: its first
+36 code cells are byte-identical to all 36 of notebook 17, with cells 36–54 added later
+the same day. Both are kept because both are referenced. **Notebook 18's final cell is a
+restore cell that was never run** and carries no output. **Notebooks 05 to 09 contain
+code but no stored outputs**, so they show what was run but not what it produced; their
+results are traceable through the deposited tables instead.
+
 **Their stored outputs include intermediate and superseded values.** Notebook 18 in
 particular carries output in 49 cells, some predating the allele-orientation
 correction and the move to 10,000 permutations. They are kept because they are
