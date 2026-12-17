@@ -147,7 +147,8 @@ the table behind it.
 
 Table numbers are not contiguous. Some were retired during the analysis and the
 numbering was not compacted, so that references in the analysis log continue to
-resolve.
+resolve. T7 is the only number between T1 and T60 that was never used: no
+notebook writes it and no table of that number exists.
 
 Tables from earlier phases, whose numbering was later reassigned, are kept in
 `results/tables/superseded/` rather than deleted. Two files are called `T2`:
