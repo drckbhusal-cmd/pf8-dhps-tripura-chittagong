@@ -209,10 +209,14 @@ The consequence is large. Under the four-codon GEAA definition the carrier exces
 p = 0.081) with orientation from the 5,308 cohort. The five-codon AGEAA definition is
 far less affected: +0.1269 (z = 7.58) against +0.0866 (z = 5.12). Genotype concordance,
 which counts agreement at both allelic states and is therefore invariant to orientation,
-is unchanged at +0.0392 (z = 4.74) and +0.0638 (z = 7.15). These are the published
+is unaffected by the rule: +0.0392 (z = 4.74) under GEAA and +0.0638 (z = 7.15) under
+AGEAA, the same figure under either orientation. These are the published
 values, at 10,000 permutations with seed 20261214, from T52_cohort_orientation_10k.csv
-and T51_control_distribution_10k.csv. An earlier 2,000-permutation rerun gave 4.47,
-1.47, 7.76, 5.27, 4.84 and 7.31, agreeing to within Monte Carlo noise.
+and T51_control_distribution_10k.csv. An earlier 2,000-permutation rerun, in cell 41 of
+notebook 18, gave 4.47, 1.47, 7.76, 5.27, 4.84 and 7.31 in the same order, agreeing to
+within Monte Carlo noise. The separate 2,000-permutation control run deposited as
+T50_control_distribution.csv gives 1.45, 4.83, 5.12 and 7.20 for the four 5,308-cohort
+specifications; the two 2,000-permutation runs differ only by Monte Carlo noise.
 
 Resolution: the 5,308-sample orientation is adopted as the corrected reference analysis
 throughout, because it is what the Methods describe, it is fixed before the analytical
