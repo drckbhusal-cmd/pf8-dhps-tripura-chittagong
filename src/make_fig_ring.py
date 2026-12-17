@@ -2,12 +2,65 @@
 """Figure 4: exclusion-ring profile.
 
 Carrier-conditioned association at dhps as markers within an increasing radius
-of the CDS are removed. Values from T53_exclusion_ring_10k.csv (10,000 perms).
+of the CDS are removed.
+
+Values are read from T53_exclusion_ring_10k.csv (10,000 permutations, seed
+20261214). Nothing is hardcoded. z is rounded to two decimals before plotting,
+which is how the published figure was drawn; without that the markers shift by
+a fraction of a pixel and the figure no longer matches the one in the paper.
+
+Usage:
+    python make_fig_ring.py --root /path/to/results/tables --out /path/to/figs
+    ROOT = '...'; OUT = '...'; exec(open('make_fig_ring.py').read())
 """
+import os
+import sys
+
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+
+def _arg(flag, default=None):
+    for a in sys.argv[1:]:
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
+ROOT = globals().get("ROOT") or _arg("--root") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "results", "tables")
+OUT = globals().get("OUT") or _arg("--out") or "."
+os.makedirs(OUT, exist_ok=True)
+
+SRC = os.path.join(ROOT, "T53_exclusion_ring_10k.csv")
+t53 = pd.read_csv(SRC)
+print(f"read {SRC}  ({t53.shape[0]}x{t53.shape[1]})")
+
+R_BP = sorted(t53.radius_bp.unique())
+R = [int(r / 1000) for r in R_BP]
+NMARK = [int(t53.loc[t53.radius_bp == r, "markers"].iloc[0]) for r in R_BP]
+
+
+def series(carriers, measure):
+    s = t53[(t53.carriers == carriers) & (t53.measure == measure)]
+    s = s.set_index("radius_bp").reindex(R_BP)
+    assert not s.z.isna().any(), f"missing radii for {carriers}/{measure}"
+    return [round(float(v), 2) for v in s.z]
+
+
+SER = [
+    ("GEAA, Jaccard",      series("GEAA", "Jac-5308"),  "#257de0", "--", "o"),
+    ("GEAA, concordance",  series("GEAA", "Conc"),      "#257de0", "-",  "D"),
+    ("AGEAA, Jaccard",     series("AGEAA", "Jac-5308"), "#e76624", "--", "o"),
+    ("AGEAA, concordance", series("AGEAA", "Conc"),     "#e76624", "-",  "D"),
+]
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -18,22 +71,7 @@ plt.rcParams.update({
     "ytick.major.width": 0.6,
 })
 
-R = np.array([0, 1, 2, 5, 10, 15, 20, 30])          # kb
-NMARK = [25, 23, 23, 21, 20, 17, 17, 14]
-
-SER = [
-    ("GEAA, Jaccard",     [1.41, -0.01, -0.01, -1.13, -2.85, -3.81, -3.81, -1.98],
-     "#257de0", "--", "o"),
-    ("GEAA, concordance", [4.74, 0.99, 0.99, -0.99, -2.14, -1.50, -1.50, -0.05],
-     "#257de0", "-", "D"),
-    ("AGEAA, Jaccard",    [5.12, 3.40, 3.40, 2.35, -0.02, -2.29, -2.29, -1.09],
-     "#e76624", "--", "o"),
-    ("AGEAA, concordance", [7.15, 2.94, 2.94, 0.94, -0.71, -1.58, -1.58, -0.62],
-     "#e76624", "-", "D"),
-]
-
 INK, GREY, BAND, GRID = "#1a1a1a", "#6e6e6e", "#e8e8e8", "#cfcfcf"
-
 X = np.arange(len(R))           # evenly spaced thresholds, not a distance scale
 
 fig, ax = plt.subplots(figsize=(6.3, 3.8), dpi=400)
@@ -68,8 +106,8 @@ ax.legend(loc="upper right", frameon=False, fontsize=7,
           handlelength=2.4, labelspacing=0.45, borderaxespad=0.3)
 
 fig.tight_layout(pad=0.6)
-fig.savefig("Figure_ring.png", bbox_inches="tight", facecolor="white")
-fig.savefig("Figure_ring.pdf", bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_ring.png"), bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_ring.pdf"), bbox_inches="tight", facecolor="white")
 print("written")
 for name, z, _, _, _ in SER:
     print(f"{name:20s} r=0 {z[0]:5.2f} -> r=1kb {z[1]:5.2f}  drop {z[0]-z[1]:5.2f}")

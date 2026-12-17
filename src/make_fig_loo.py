@@ -1,15 +1,79 @@
 #!/usr/bin/env python3
-"""Figure 5: leave-one-out influence.
+"""Supplementary Fig. S2: leave-one-out influence.
 
 (a) change in z when each marker is dropped, against distance from the dhps CDS
 (b) change in z when each Tripura carrier is dropped
-Values from T54_lomo_10k.csv and T55_loco_10k.csv (10,000 permutations).
+
+Values are read from T54_lomo_10k.csv, T55_loco_10k.csv and, for the full-cohort
+reference values, T51_control_distribution_10k.csv (10,000 permutations, seed
+20261214). Nothing is hardcoded. Leave-one-out z is rounded to two decimals and
+the reference z to four, which is how the published figure was drawn.
+
+The AGEAA series carry 14 carriers and the GEAA series 15, because one Tripura
+carrier is GEAA but not AGEAA.
+
+Usage:
+    python make_fig_loo.py --root /path/to/results/tables --out /path/to/figs
+    ROOT = '...'; OUT = '...'; exec(open('make_fig_loo.py').read())
 """
+import os
+import sys
+
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+
+
+def _arg(flag, default=None):
+    for a in sys.argv[1:]:
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
+ROOT = globals().get("ROOT") or _arg("--root") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "results", "tables")
+OUT = globals().get("OUT") or _arg("--out") or "."
+os.makedirs(OUT, exist_ok=True)
+
+_t51 = pd.read_csv(os.path.join(ROOT, "T51_control_distribution_10k.csv"))
+_t54 = pd.read_csv(os.path.join(ROOT, "T54_lomo_10k.csv"))
+_t55 = pd.read_csv(os.path.join(ROOT, "T55_loco_10k.csv"))
+print(f"read T51 {_t51.shape}, T54 {_t54.shape}, T55 {_t55.shape} from {ROOT}")
+
+_KEY = {"GEAA Jac": ("GEAA", "Jac-5308"), "GEAA Conc": ("GEAA", "Conc"),
+        "AGEAA Jac": ("AGEAA", "Jac-5308"), "AGEAA Conc": ("AGEAA", "Conc")}
+
+# full-cohort reference z at the dhps window
+FULL = {}
+for _n, (_c, _m) in _KEY.items():
+    _r = _t51[(_t51.window == "dhps") & (_t51.carriers == _c) & (_t51.measure == _m)]
+    assert len(_r) == 1, f"T51: expected one dhps row for {_c}/{_m}, got {len(_r)}"
+    FULL[_n] = round(float(_r.z.iloc[0]), 4)
+
+# panel a: markers ordered by distance from the CDS
+_ref = _t54[(_t54.carriers == "GEAA") & (_t54.measure == "Jac-5308")].sort_values("dist_from_cds")
+DIST = [int(v) for v in _ref.dist_from_cds]
+
+LOMO = {}
+for _n, (_c, _m) in _KEY.items():
+    _s = _t54[(_t54.carriers == _c) & (_t54.measure == _m)].sort_values("dist_from_cds")
+    assert list(_s.dist_from_cds) == DIST, f"T54: marker order differs for {_c}/{_m}"
+    LOMO[_n] = [round(float(v), 2) for v in _s.z]
+
+# panel b: one point per dropped carrier
+LOCO = {}
+for _n, (_c, _m) in _KEY.items():
+    _s = _t55[(_t55.carriers == _c) & (_t55.measure == _m)]
+    LOCO[_n] = [round(float(v), 2) for v in _s.z]
+
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -19,39 +83,6 @@ plt.rcParams.update({
     "xtick.major.width": 0.6,
     "ytick.major.width": 0.6,
 })
-
-FULL = {"GEAA Jac": 1.4142, "GEAA Conc": 4.7421,
-        "AGEAA Jac": 5.1240, "AGEAA Conc": 7.1460}
-
-DIST = [563, 823, 2463, 3952, 5723, 11309, 11932, 12001, 23659, 23843,
-        26846, 35225, 36636, 40719, 40728, 42889, 43234, 44199, 45342,
-        45965, 46810, 47079, 47158, 47238, 47428]
-
-LOMO = {
-    "AGEAA Conc": [5.07, 5.09, 6.98, 5.43, 5.92, 7.93, 8.75, 6.97, 7.32, 8.09,
-                   7.51, 6.50, 7.27, 8.53, 8.53, 7.18, 7.87, 7.31, 7.29, 7.23,
-                   6.52, 7.09, 6.77, 7.26, 7.18],
-    "AGEAA Jac":  [4.32, 4.38, 5.07, 4.53, 3.61, 5.97, 5.14, 4.30, 5.29, 6.17,
-                   5.25, 4.98, 5.24, 5.30, 5.30, 5.18, 5.35, 5.17, 5.12, 5.10,
-                   5.07, 5.29, 5.82, 5.13, 5.12],
-    "GEAA Conc":  [3.14, 2.64, 4.57, 3.01, 3.97, 5.84, 6.44, 4.86, 4.81, 5.80,
-                   5.10, 3.92, 4.84, 6.06, 6.06, 4.77, 5.20, 4.83, 4.80, 4.84,
-                   4.13, 4.71, 4.30, 4.71, 4.70],
-    "GEAA Jac":   [0.96, 0.60, 1.38, 0.73, 0.45, 2.59, 1.15, 0.84, 1.57, 2.51,
-                   1.54, 1.20, 1.42, 1.50, 1.50, 1.44, 1.48, 1.43, 1.41, 1.41,
-                   1.44, 1.67, 1.98, 1.43, 1.39],
-}
-
-LOCO = {
-    "AGEAA Conc": [6.83, 6.80, 6.80, 7.02, 7.12, 6.82, 6.79, 6.93, 6.97,
-                   6.73, 6.68, 7.07, 6.51, 6.91],
-    "AGEAA Jac":  [4.90, 4.84, 4.84, 5.04, 5.20, 4.90, 4.81, 5.02, 5.20,
-                   4.79, 4.80, 5.12, 4.78, 4.97],
-    "GEAA Conc":  [4.59, 4.60, 4.60, 4.71, 4.70, 4.51, 4.52, 5.10, 4.64, 4.63,
-                   4.50, 4.41, 4.61, 4.24, 4.64],
-    "GEAA Jac":   [1.47, 1.45, 1.45, 1.49, 1.49, 1.31, 1.29, 1.92, 1.40, 1.53,
-                   1.29, 1.27, 1.44, 1.21, 1.44],
-}
 
 STYLE = {  # name: (colour, marker, filled)
     "GEAA Jac":   ("#257de0", "o", False),
@@ -128,8 +159,8 @@ axA.legend(handles=handles, loc="upper left", frameon=False, fontsize=7,
            labelspacing=0.4, handletextpad=0.6, borderaxespad=0.2)
 
 fig.tight_layout(pad=0.7, w_pad=1.6)
-fig.savefig("Figure_loo.png", bbox_inches="tight", facecolor="white")
-fig.savefig("Figure_loo.pdf", bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_loo.png"), bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_loo.pdf"), bbox_inches="tight", facecolor="white")
 print("written")
 for name in ORDER:
     a = np.asarray(LOMO[name]) - FULL[name]

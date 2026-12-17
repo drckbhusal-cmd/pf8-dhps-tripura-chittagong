@@ -1,16 +1,48 @@
 #!/usr/bin/env python3
-"""Figure: genomic-background comparison.
+"""Figure 3: genomic-background comparison.
 
 Standardised carrier-conditioned association (z) in 11 rule-defined control
 windows against the dhps target window, under four analysis specifications.
-Values from results/tables/T51_control_distribution_10k.csv (10,000 permutations).
+
+Values are read from T51_control_distribution_10k.csv (10,000 permutations,
+seed 20261214). Nothing is hardcoded. z is rounded to four decimals before
+plotting, which is how the published figure was drawn.
+
+Usage:
+    python make_fig_background.py --root /path/to/results/tables --out /path/to/figs
+    ROOT = '...'; OUT = '...'; exec(open('make_fig_background.py').read())
 """
+import os
+import sys
+
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+
+
+def _arg(flag, default=None):
+    for a in sys.argv[1:]:
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
+ROOT = globals().get("ROOT") or _arg("--root") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "results", "tables")
+OUT = globals().get("OUT") or _arg("--out") or "."
+os.makedirs(OUT, exist_ok=True)
+
+SRC = os.path.join(ROOT, "T51_control_distribution_10k.csv")
+t51 = pd.read_csv(SRC)
+print(f"read {SRC}  ({t51.shape[0]}x{t51.shape[1]})")
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -26,24 +58,18 @@ plt.rcParams.update({
 CONTROLS = ["mid1", "mid2", "mid3", "mid5", "mid7", "mid8",
             "mid9", "mid10", "mid11", "mid12", "mid14"]
 
-Z = {
-    "GEAA\nJaccard": {
-        "controls": [-1.2416, -2.3686, 2.3695, 1.7261, -0.0273, 2.2676,
-                     -4.0984, 0.6850, -0.9772, -0.4500, -4.3418],
-        "dhps": 1.4142},
-    "GEAA\nconcordance": {
-        "controls": [-0.9817, -0.7158, 5.0117, 1.3834, 2.9327, -5.3253,
-                     -5.0145, -0.0125, 2.6056, -0.3308, -2.9776],
-        "dhps": 4.7421},
-    "AGEAA\nJaccard": {
-        "controls": [-1.1133, -3.0442, 1.9560, 2.8621, 1.0402, 2.0677,
-                     -3.9154, 0.8845, -0.0146, -0.4741, -5.1385],
-        "dhps": 5.1240},
-    "AGEAA\nconcordance": {
-        "controls": [-1.0939, -0.6428, 4.6991, 2.4674, 3.9902, -5.5862,
-                     -5.0197, -0.2918, 2.8159, -0.3847, -4.3036],
-        "dhps": 7.1460},
-}
+SPEC = [("GEAA\nJaccard",      "GEAA",  "Jac-5308"),
+        ("GEAA\nconcordance",  "GEAA",  "Conc"),
+        ("AGEAA\nJaccard",     "AGEAA", "Jac-5308"),
+        ("AGEAA\nconcordance", "AGEAA", "Conc")]
+
+Z = {}
+for _lab, _carr, _meas in SPEC:
+    _s = t51[(t51.carriers == _carr) & (t51.measure == _meas)].set_index("window")
+    _missing = [w for w in CONTROLS + ["dhps"] if w not in _s.index]
+    assert not _missing, f"{_carr}/{_meas}: missing windows {_missing}"
+    Z[_lab] = {"controls": [round(float(_s.loc[w, "z"]), 4) for w in CONTROLS],
+               "dhps": round(float(_s.loc["dhps", "z"]), 4)}
 
 INK = "#1a1a1a"
 ACCENT = "#257de0"
@@ -103,8 +129,8 @@ ax.legend(handles=handles, loc="upper left", frameon=False,
           labelspacing=0.5)
 
 fig.tight_layout(pad=0.6)
-fig.savefig("Figure_background.png", bbox_inches="tight", facecolor="white")
-fig.savefig("Figure_background.pdf", bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_background.png"), bbox_inches="tight", facecolor="white")
+fig.savefig(os.path.join(OUT, "Figure_background.pdf"), bbox_inches="tight", facecolor="white")
 print("written")
 
 for lab in labels:
