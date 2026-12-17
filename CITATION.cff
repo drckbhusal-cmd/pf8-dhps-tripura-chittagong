@@ -7,11 +7,27 @@ message: >-
   If you use this software or the analysis it implements, please cite both
   this repository and the MalariaGEN Pf8 data resource.
 type: software
+# Affiliations and ORCIDs are pending for all authors but the first; add them
+# before the Zenodo archive is minted, and keep this list identical in order and
+# spelling to the manuscript's author block.
 authors:
   - family-names: Bhusal
-    given-names: C. K.
+    given-names: Chandra Kanta
     affiliation: All India Institute of Medical Sciences, Gorakhpur, India
     # orcid: 'https://orcid.org/0000-0000-0000-0000'
+  - family-names: K
+    given-names: Karthick
+  - family-names: Kaur
+    given-names: Davinder
+  - family-names: Sinha
+    given-names: Shweta
+  - family-names: Inoue
+    given-names: Shin-Ichi
+  - family-names: Sehgal
+    given-names: Rakesh
+contact:
+  - family-names: Sehgal
+    given-names: Rakesh
 repository-code: >-
   https://github.com/drckbhusal-cmd/pf8-dhps-tripura-chittagong
 abstract: >-
