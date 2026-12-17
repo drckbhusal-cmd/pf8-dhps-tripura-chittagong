@@ -449,3 +449,36 @@ Nothing in the snapshot bears on the submitted results, which come from the Dece
 reanalysis at 10,000 permutations. Its value is that it makes the November
 reproducibility claim checkable by a reader rather than attested by a stored notebook
 output.
+
+## J. Source audit, 17 December 2026
+
+All eight scripts in `src/` were scanned statically and run.
+
+**Static.** All parse; `pyflakes` reports nothing on any of them (one unused
+`math.comb` import in `save_monoclonal_pairs.py` was removed). Third-party imports are
+`numpy`, `pandas` and `matplotlib`; `requirements.txt` lists those plus `scipy`, which
+the notebooks use and `src/` does not.
+
+**Runnable from a clean clone.** All five figure scripts run with no argument but
+`--out`, resolving their table directory relative to their own location.
+
+**Figure output is now byte-reproducible.** Before this audit the PNGs reproduced
+exactly but every PDF differed between runs, because matplotlib stamps `/CreationDate`
+into the file; the drawing content was identical. The scripts now pass
+`metadata={"CreationDate": None}`, and **all twelve files in `results/figures/`
+reproduce byte-for-byte from a fresh clone**. The deposited PDFs were replaced with the
+reproducible versions; their decompressed content streams are byte-identical to those
+they replaced, and the PNGs are unchanged and still match the figures embedded in the
+manuscript.
+
+**`download_pf8.py`** fetched four of the six release inputs the notebooks need. The
+gene annotation `annotations/PlasmoDB-55_Pfalciparum3D7.gff.gz` has been added. The two
+that are deliberately not fetched are now documented in the script: the genome-wide
+distance matrix `Pf8_mean_genotype_distance.npy`, which is read row by row with HTTP
+Range requests rather than downloaded whole, and the window VCFs, which are extracted
+with bcftools. The script also now reports a failed fetch clearly, removes any
+truncated file and exits non-zero, instead of raising a traceback.
+
+**Checked and benign.** The string `Pf_8_drug_resistance_marker_genotypes.txt` in
+notebooks 17 and 18 is one entry in a list of candidate filenames that a helper probes;
+it is not a missing file.
