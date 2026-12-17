@@ -236,15 +236,18 @@ alignment instead. This is the only defect that has been corrected in place.
 All analyses were re-executed from these notebooks on 18–19 November 2026 against
 the same Pf8 release, in `12_verification_rerun`. All eighteen result tables from
 notebooks 09, 10 and 11 reproduced **byte-for-byte**, including the seeded
-permutation null distributions. Execution records with outputs are in
-`runs/2026-11-18/`.
+permutation null distributions, as reported in cell 26 of `12_verification_rerun`.
+The 18 November snapshot is deposited in `runs/2026-11-18/`, so the comparison can
+be rerun rather than taken on trust; that folder's README gives the command.
+Re-checked on 17 December 2026: all 25 snapshot tables, not only the eighteen, are
+byte-identical to `results/tables/`.
 
 ## Repository layout
 
 ```
 src/                          download, figure, schematic and monoclonal-pair scripts
 notebooks/                    one notebook per analysis phase
-runs/                         dated execution records, with outputs
+runs/2026-11-18/              18 November snapshot of T16-T40, for diffing
 results/tables/               CSV output for the reported analyses
 results/tables/superseded/    earlier phases, numbering since reassigned
 docs/                         verification map, analysis log export
