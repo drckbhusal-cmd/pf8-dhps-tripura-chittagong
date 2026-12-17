@@ -383,3 +383,48 @@ consistent with a floor the cached matrix does not have. This has not been resol
 from the deposited table, so the figure in the paper and the figure a reader obtains
 from the deposit are pixel-identical. No reported value changed; word count, abstract
 length, figure and table counts and all citations are unchanged.
+
+## H. Repository table inventory
+
+Sections A to F cite tables by the claim they support. This section accounts for every
+remaining CSV in the repository, so nothing in `results/tables/` is unexplained. All
+70 parse; none is empty; no two are identical.
+
+**Working tables in `results/tables/`, not cited for any reported value**
+
+| Table | Contents |
+|---|---|
+| `T17_masking_test.csv` | Masking test by variant, four rows: markers retained, observed and non-carrier contrasts, null and *z* |
+| `T18_codon_locations.csv` | Each defining codon against its best-correlated retained marker: position, alternate frequency, call rate, membership of the common set |
+| `T19_masking_corrected.csv` | The masking test after correction, adding the excess column |
+| `T20_distance_profile.csv` | Early exclusion profile over six radii; predecessor of `T28_profile_final` and superseded by `T53_exclusion_ring_10k.csv` |
+| `T24_classification_by_year.csv` | Haplotype classification by population and year, the 15 permutation strata |
+| `T25_codon_position_audit.csv` | The four codon positions against the nearest typed SNP; predecessor of `T41b_codon_audit_published` |
+| `T27_direct_contrasts.csv` | Four direct contrasts at 2,000 permutations; superseded by `T35_final_contrasts` and then `T58_direct_contrasts_10k.csv` |
+| `T29_codon_neighbourhood.csv` | Neighbouring SNPs around each codon: offset, reference and alternate alleles, frequency |
+| `T32_other_loci_final.csv` | Carrier-conditioned tests at two other loci. The *crt* (CVIET) row carries **0 Tripura carriers**, so its excess, *z* and *p* are empty — the test is not computable, not missing. The *crt* negative control reported in the manuscript comes from `T36_crt_final`, which uses a different design. |
+
+**Superseded tables in `results/tables/superseded/`**
+
+Pre-revision outputs, retained as the record. None supports any value in the submitted
+manuscript.
+
+| Table | Contents |
+|---|---|
+| `T2_near_identical_pairs.csv`, `T3_background_fisher.csv`, `T4_robustness_grid.csv`, `T5_locus_tests.csv`, `T6_permutation_tests.csv` | Early pair counts, background tests, robustness grid, locus tests and permutation tests |
+| `T8_hmmibd.csv` | The exploratory hmmIBD readouts. **This is the run whose figures leaked into an earlier draft** — the 6,903 of 81,530 retained pairs and the 95.5% informative-pair figure. Its filter settings were not recorded. Nothing from it is reported; see section B. |
+| `T9_method_comparison.csv` | Comparison of readouts across windows |
+| `T10_marker_set_diagnostic.csv`, `T11_informative_sites_diagnostic.csv`, `T12_informative_primary.csv` | Marker-set and informative-site diagnostics |
+| `T13_carrier_by_year.csv` | Carrier counts by population and year |
+| `T14_all_windows.csv` | All windows under the earlier design |
+| `T15_year_stratified.csv` | Year-stratified permutation |
+| `S_dhps_backgrounds.csv` | Early *dhps* background summary |
+
+**Known blanks, all explained**
+
+`T45_marker_correlation` leaves the 25 diagonal cells empty (self-correlation).
+`T47_table2_windows` leaves `flipped` empty on concordance rows, concordance being
+invariant to allele orientation. `T49_window_gene_overlaps` leaves `flagged` empty for
+the eleven windows with no flagged gene. `T25` and `T29` leave cells empty where no
+typed SNP exists at a codon, which is the finding those tables report. `T33` and `T40`
+contain repeated values among 200 three-decimal draws, as expected.
