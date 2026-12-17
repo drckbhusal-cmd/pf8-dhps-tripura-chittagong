@@ -19,9 +19,9 @@ the Methods, the four-codon GEAA Jaccard excess is +0.0221 (*z* = 1.41, *p* = 0.
 
 **The association is not exceptional against genomic background.** Computed in eleven
 100 kb control windows selected by a rule fixed before those windows were analysed, the
-standardised association ranges from *z* = −5.33 to +5.01 (mean −0.31, SD 3.25) — a
-spread roughly three times that of the within-window permutation null, which is
-standardised to unit variance by construction. The *dhps* window ranks **second of
+standardised association under genotype concordance ranges from *z* = −5.33 to +5.01
+(mean −0.31, SD 3.25) — a spread roughly three times that of the within-window
+permutation null, which is standardised to unit variance by construction. The *dhps* window ranks **second of
 twelve** under four-codon concordance, behind a neutral window at the midpoint of
 chromosome 3, and fourth of twelve under the prespecified Jaccard specification. It
 ranks first under both five-codon (AGEAA) specifications, which are post hoc.
@@ -112,24 +112,38 @@ traces to a file there; `docs/verification.md` maps each one to its table.
 | `08_zero_distance_fix` | T21, T22 | Current for the genome-wide pair counts |
 | `09_definitive_rerun` | T23–T28 | Current for the cohort and sample-flow counts; headline values superseded by 11 |
 | `10_influence_and_calibration` | T29–T33 | Current for the four-codon definition; *crt* section defective |
-| `11_final_both_definitions` | T34–T40 | **Current — the manuscript values** |
+| `11_final_both_definitions` | T34–T40 | Current for the 2,000-permutation four- and five-codon analyses; headline values superseded by 20–22 |
 | `12_verification_rerun` | reproduction check over the notebook 09–11 outputs | Current — the basis of the Reproduction section below |
 | `13_geaa_exclusion_profile` | exclusion-ring profile around *dhps* | Current |
 | `14_codon_audit_and_stratified` | codon audit and the population-by-year stratified comparisons | Current |
 | `15_monoclonal_and_figures` | monoclonal pair table and figure inputs | Current |
 | `16_sample_independence` | leave-one-carrier-out and sample-independence checks | Current |
-| `17_orientation_and_sensitivity` | T44–T46; orientation decomposition, LD pruning, leave-one-out, exclusion rings, *crt* control, null calibration | **Current — the corrected reference analysis** |
+| `17_orientation_and_sensitivity` | T44–T46 | Superseded by 18, which extends it; retained as the record of how the orientation discrepancy was found |
+| `18_orientation_audit_and_window_plan` | T44–T49 | Current for the orientation audit, marker summary, Table 2 windows and control-window selection |
+| `19_control_window_distribution_2k` | T50 | Superseded by 20 (2,000 permutations) |
+| `20_control_window_distribution_10k` | T51–T53 | **Current — the manuscript's control-window and exclusion-ring values** |
+| `21_sensitivity_analyses_10k` | T54–T59 | **Current — the manuscript's sensitivity analyses** |
+| `22_carrier_noncarrier_10k` | T60 | Current for the carrier/non-carrier comparison |
+| `23_t2b_regeneration` | T2b | Current — regenerated 17 December 2026 from the cached submatrix |
 
 Notebooks 12–16 carry the code for T37b, T41, T41b, T42 and T43, which are
 reported in the manuscript. They were written as separate Colab sessions during
 the final phase and were deposited here after the main sequence.
 `docs/verification.md` is authoritative for which table each notebook writes.
 
-Notebook 17 contains the December 2026 reanalysis under the corrected allele orientation, including the specification sensitivity analyses reported in the manuscript. Its outputs are preserved in the committed notebook rather than written to separate files, so the pruning, leave-one-out and exclusion-ring results are read from the notebook itself. The dead ends are left in place: the sequence by which the orientation discrepancy was found is part of the record.
+Notebooks 17 and 18 contain the December 2026 reanalysis under the corrected allele
+orientation. Notebook 18 extends 17; its first 36 code cells are identical to 17's, so 18
+is the one to read. The dead ends are left in place: the sequence by which the
+orientation discrepancy was found is part of the record. The specification sensitivity
+analyses reported in the manuscript were then rerun at 10,000 permutations in notebooks
+20–22, which write them to T51–T60 rather than leaving them in the notebook.
 
-Figures are built by `src/make_figures.py`, which reads the committed CSVs. It
-contains no hardcoded analysis values, so a figure cannot drift from the table
-behind it.
+Figures are built by five scripts in `src/`: `make_fig1.py` (Figure 1, study design),
+`make_figures.py` (Figure 2 and Supplementary Figure S1), `make_fig_background.py`
+(Figure 3, genomic background), `make_fig_ring.py` (Figure 4, exclusion ring) and
+`make_fig_loo.py` (Supplementary Figure S2, marker and carrier influence). Each reads the
+committed CSVs and contains no hardcoded analysis values, so a figure cannot drift from
+the table behind it.
 
 Table numbers are not contiguous. Some were retired during the analysis and the
 numbering was not compacted, so that references in the analysis log continue to
