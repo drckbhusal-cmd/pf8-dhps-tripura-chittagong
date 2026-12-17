@@ -1,0 +1,9 @@
+definition,window,markers,observed,non_carrier,null_mean,null_sd,excess,z,exceed,perm_p
+"GEAA (4-codon, pre-specified)",dhps,25,0.1249,-0.0283,0.0563,0.0156,0.0685,4.3837,0,0.0005
+"GEAA (4-codon, pre-specified)",chr4,33,0.0334,0.0281,0.0385,0.0117,-0.0051,-0.4367,1312,0.6562
+"GEAA (4-codon, pre-specified)",chr2,46,0.0334,0.0408,0.0425,0.0069,-0.0091,-1.3277,1825,0.9125
+"GEAA (4-codon, pre-specified)",chr11,21,0.0673,0.1115,0.0899,0.013,-0.0225,-1.7325,1920,0.96
+"AGEAA (5-codon, post-hoc)",dhps,25,0.1836,-0.0142,0.0563,0.0165,0.1273,7.7035,0,0.0005
+"AGEAA (5-codon, post-hoc)",chr4,33,0.0385,0.0221,0.0387,0.0125,-0.0003,-0.021,1012,0.5062
+"AGEAA (5-codon, post-hoc)",chr2,46,0.0312,0.0421,0.043,0.0076,-0.0117,-1.5443,1890,0.945
+"AGEAA (5-codon, post-hoc)",chr11,21,0.074,0.1059,0.0904,0.0141,-0.0164,-1.1596,1763,0.8816

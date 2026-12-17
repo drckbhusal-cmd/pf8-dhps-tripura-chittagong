@@ -1,0 +1,5 @@
+codon,position,in_vcf,nearest_snp,alt_freq,call_rate,passes_filter
+A437G,549685,False,549707,,,False
+K540E,549993,False,549989,,,False
+A581G,550117,False,550088,,,False
+A613S,550212,False,550161,,,False
