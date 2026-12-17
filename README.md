@@ -168,8 +168,10 @@ Whichever is correct, that figure belongs to this run and not to the final windo
 81,530 is 62 × 1,315, the quality-passing
 Tripura and Chittagong counts, whereas the analytical cohort gives 30 × 859 = 25,770
 pairs. Across the 25 retained markers, Tripura–Chittagong pairs share a median of 9
-informative sites (interquartile range 7 to 10), with 95.5% sharing at least five, so
-pair retention is not the obstacle. The defensible statement is that the available
+informative sites (interquartile range 7 to 10), with 99.7% of carrier pairs sharing at
+least five, so pair retention is not the obstacle. (An earlier draft reported 95.5%
+here; that figure traces to the pre-cohort exploratory hmmIBD run, is not reproducible
+under any pair set, and has been replaced by the recomputed 99.7%.) The defensible statement is that the available
 information did not support reliable IBD-tract estimation in this application; 25
 markers is not a general lower limit for hmmIBD.
 
@@ -186,11 +188,14 @@ a small margin. A third marker, 562548, is at 0.4977 and does not flip but would
 trivial perturbation.
 
 The consequence is large. Under the four-codon GEAA definition the carrier excess is
-+0.0682 (z = 4.47, p = 0.0005) with orientation from the 1,732 cohort and +0.0224
-(z = 1.47, p = 0.076) with orientation from the 5,308 cohort. The five-codon AGEAA
-definition is far less affected: +0.1269 (z = 7.76) against +0.0868 (z = 5.27). Genotype
-concordance, which counts agreement at both allelic states and is therefore invariant to
-orientation, is unchanged at +0.0393 (z = 4.84) and +0.0638 (z = 7.31).
++0.0680 (z = 4.37) with orientation from the 1,732 cohort and +0.0221 (z = 1.41,
+p = 0.081) with orientation from the 5,308 cohort. The five-codon AGEAA definition is
+far less affected: +0.1269 (z = 7.58) against +0.0866 (z = 5.12). Genotype concordance,
+which counts agreement at both allelic states and is therefore invariant to orientation,
+is unchanged at +0.0392 (z = 4.74) and +0.0638 (z = 7.15). These are the published
+values, at 10,000 permutations with seed 20261214, from T52_cohort_orientation_10k.csv
+and T51_control_distribution_10k.csv. An earlier 2,000-permutation rerun gave 4.47,
+1.47, 7.76, 5.27, 4.84 and 7.31, agreeing to within Monte Carlo noise.
 
 Resolution: the 5,308-sample orientation is adopted as the corrected reference analysis
 throughout, because it is what the Methods describe, it is fixed before the analytical
