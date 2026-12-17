@@ -37,7 +37,8 @@ MalariaGEN Pf8, open access, no application required.
 Source: <https://pf8-release.cog.sanger.ac.uk/>
 
 Raw data files are **not** committed. Run `python src/download_pf8.py` to fetch
-the four metadata files; they are public and need no credentials.
+the four tabular metadata files and the genome annotation; they are public and
+need no credentials.
 
 The `malariagen_data` package is deliberately not used. It reads from a Google
 Cloud bucket that returned `403 Forbidden` for the account available to this
@@ -82,15 +83,17 @@ directory. Create that folder, or repoint the variable, before running.
 Any runtime stated inside a notebook — "about 10 minutes", "no downloads" —
 **assumes a warm cache**. On a cold run the notebooks must instead:
 
-- extract five 100 kb windows (`dhps`, `crt`, `dhfr`, chr2, chr11) from the
-  remote per-chromosome VCFs, which total about 152 GB, using `bcftools` over
-  HTTPS; and
+- extract sixteen 100 kb windows — `dhps`, `crt`, `dhfr`, the chr2 and chr11
+  comparison windows, and the eleven chromosome-midpoint control windows — from
+  the remote per-chromosome VCFs, which total about 152 GB, using `bcftools`
+  over HTTPS; and
 - rebuild `D_submatrix.npy` with 5,308 HTTP byte-range reads of the 33,325 ×
   33,325 Pf8 mean-genotype-distance matrix.
 
 That is several hours, not minutes, and a Colab session will probably disconnect
 partway. Run it in stages and let each notebook write its cache to Drive as it
-goes. The four metadata files are small and are always downloaded.
+goes. The five files fetched by `src/download_pf8.py` are small and are always
+downloaded.
 
 Outputs are written to `results/tables/`. Every value reported in the manuscript
 traces to a file there; `docs/verification.md` maps each one to its table.
@@ -245,7 +248,8 @@ byte-identical to `results/tables/`.
 ## Repository layout
 
 ```
-src/                          download, figure, schematic and monoclonal-pair scripts
+src/                          download, figure and monoclonal-pair scripts
+src/superseded/               earlier schematic script, not used for any figure
 notebooks/                    one notebook per analysis phase
 runs/2026-11-18/              18 November snapshot of T16-T40, for diffing
 results/tables/               CSV output for the reported analyses
