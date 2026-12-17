@@ -479,6 +479,15 @@ Range requests rather than downloaded whole, and the window VCFs, which are extr
 with bcftools. The script also now reports a failed fetch clearly, removes any
 truncated file and exits non-zero, instead of raising a traceback.
 
+**All five URLs were confirmed live on 17 December 2026.** Every entry in the script's
+`FILES` dictionary was fetched from the Sanger mirror in a network-enabled session and
+returned a complete file: `Pf8_samples.txt` 6,362,589 bytes,
+`Pf8_inferred_resistance_status_classification.tsv` 2,745,871,
+`Pf8_drug_resistance_marker_genotypes.tsv` 2,311,699, `Pf8_fws.tsv` 679,041 and
+`PlasmoDB-55_Pfalciparum3D7.gff.gz` 881,065. The sizes of the marker-genotype and FWS
+files match the byte counts recorded in the notebook outputs from the original analysis
+exactly, confirming that the script retrieves the same files the analysis used.
+
 **Checked and benign.** The string `Pf_8_drug_resistance_marker_genotypes.txt` in
 notebooks 17 and 18 is one entry in a list of candidate filenames that a helper probes;
 it is not a missing file.
