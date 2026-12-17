@@ -16,7 +16,7 @@ The point of depositing the snapshot is that you need not take that on trust.
 ## Check it yourself
 
 ```
-python - <<'PY'
+python3 - <<'PY'
 import filecmp, glob, os
 same = diff = 0
 for p in sorted(glob.glob("runs/2026-11-18/*.csv")):
