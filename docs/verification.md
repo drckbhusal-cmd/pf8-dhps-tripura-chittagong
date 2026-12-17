@@ -262,8 +262,10 @@ manuscript or supplementary file, verified by SHA-256 on 17 December 2026.
 | Fig. 2 | `make_figures.py` | `T2b_mixedness_sensitivity.csv` | `fig2.png` |
 | Fig. 3 | `make_fig_background.py` | `T51_control_distribution_10k.csv` | `Figure_background.png` / `.pdf` |
 | Fig. 4 | `make_fig_ring.py` | `T53_exclusion_ring_10k.csv` | `Figure_ring.png` / `.pdf` |
-| Supp. Fig. S1 | `make_figures.py` | `T1_resistance_by_population.csv` | `figS1.png` |
+| Supp. Fig. S1 | `make_figures.py` | `T1_resistance_by_population.csv` | `figS1.png` / `.pdf` |
 | Supp. Fig. S2 | `make_fig_loo.py` | `T54_lomo_10k.csv`, `T55_loco_10k.csv`, `T51` | `Figure_loo.png` / `.pdf` |
+
+All six are deposited as both PNG and PDF. Every PDF is true vector — no embedded raster image — confirmed by inspecting the page streams. PNG resolution is 400 dpi for Figures 1, 3, 4 and Supplementary Fig. S2, and 300 dpi for Figure 2 and Supplementary Fig. S1. `make_figures.py` originally wrote PNG only; PDF output was added on 17 December 2026 and the PNGs it produces are byte-identical to those deposited before that change.
 
 Two details a reader reproducing these should know. First, the scripts round
 before plotting — to two decimals for the ring and leave-one-out series, four for
