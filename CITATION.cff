@@ -8,7 +8,7 @@ message: >-
   this repository and the MalariaGEN Pf8 data resource.
 type: software
 # This list must stay identical in order and spelling to the manuscript's author
-# block. Rakesh Sehgal has no ORCID recorded; add one if he has it.
+# block.
 authors:
   - family-names: Bhusal
     given-names: Chandra Kanta
@@ -46,10 +46,12 @@ authors:
       Postgraduate Institute of Medical Education and Research, Chandigarh
       160012, India
     email: sehgalpgi@gmail.com
+    orcid: 'https://orcid.org/0000-0001-9833-3265'
 contact:
   - family-names: Sehgal
     given-names: Rakesh
     email: sehgalpgi@gmail.com
+    orcid: 'https://orcid.org/0000-0001-9833-3265'
 repository-code: >-
   https://github.com/drckbhusal-cmd/pf8-dhps-tripura-chittagong
 abstract: >-
