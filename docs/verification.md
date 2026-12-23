@@ -128,7 +128,7 @@ The GEAA concordance result at r > 0.80 is substantially attenuated but remains 
 | Minima 8.36 / 8.48 / 8.67 / 9.12 × 10⁻⁴ | Results | `T21_pairs_unfiltered`, min column |
 | Resistance percentages and denominators | Supplementary Table S2, Fig. S1 | `T1_resistance_by_population` |
 | Seven defining positions absent; none within 50 bp | Methods, Results, Supplementary Table S1 | `T41b_codon_audit_published` |
-| Correlations 0.582 / 0.555 at 12.9 / 12.5 kb | Supplementary Methods S3, Discussion | `T16_marker_audit`, `T42_marker_correlations`, `T30` distances |
+| Correlations 0.582 / 0.555 at 11.9 kb downstream / 11.3 kb upstream | Supplementary Methods S3, Discussion | `T16_marker_audit`, `T42_marker_correlations`, `T46_marker_summary` distances. Corrected 18 December 2026: the figures previously given, 12.9 and 12.5 kb, matched no marker in `T46`; 12.5 kb was the distance from the coding-sequence midpoint while the rest of the paper measures from the coding sequence, and 12.9 kb matched neither convention. The maxima are at positions 562,548 (downstream) and 536,891 (upstream). |
 | Sample flow 62 → 47 → 30 etc. | Supplementary Table S5 | `T23_carrier_classification` plus cohort counts |
 | Myanmar 1,001 / 961 / 843 by admin level 1 | Supplementary Table S6 | notebook 17 |
 | Jacob overlap 58/62 and 1,147/1,315 | Results, Discussion | Supplementary Methods S1 partner-study counts |
@@ -182,7 +182,7 @@ The GEAA concordance result at r > 0.80 is substantially attenuated but remains 
 | Mita described lineage distribution but did not test carrier-conditioned SNP similarity | This replaced an earlier, wrong claim that Bangladeshi lineage assignments were unreported. Confirm against Mita's Figures 2 and 3. |
 | Alam's Yala case as the converse pattern | Their neutral loci are chromosomes 2 and 3; ours are 2, 4 and 11, so only chromosome 2 overlaps. Their design is within-population clonality, ours between-population carrier conditioning. Instructive, not a matched replication. |
 | Lumb's ±8.9 kb and our ring profile agree on scale | Descriptive consistency only. Confirm nobody upgrades it to independent corroboration of haplotype length. |
-| Correlation scan and ring profile agree at 12–13 kb | Same caution: one dataset, one carrier definition — internal consistency, not independent validation. |
+| Correlation scan maxima at 11.3–11.9 kb fall between the 10 kb and 15 kb exclusion rings | Same caution: one dataset, one carrier definition — internal consistency, not independent validation. |
 | Shared ancestry and convergent selection both remain open | The load-bearing hedge of the paper. Every other claim should be consistent with it — check the Abstract, Conclusions and surveillance paragraph for drift. |
 | Collection-site and fine-scale structure remain partly open | The controls remove what affects all windows alike; they do not remove structure specific to *dhps* and correlated with carrier status. Label permutation accommodates marker dependence when constructing the null, but does not prevent correlated markers influencing the statistic and does not address residual fine-scale structure. |
 | Mixed infection remains incompletely assessed | The primary test has been repeated under the monoclonal restriction (`T57`): 1,679 of 1,732 samples, GEAA Jaccard *p* = 0.055, conclusions unchanged. The restriction removes few samples once the haplotype and window-completeness filters have been applied, so its power to assess the contribution of mixed infections is limited. The manuscript states this bound. |
